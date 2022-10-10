@@ -1,0 +1,202 @@
+<div class="col-xl-12 ctm-form">
+  <div class="row justify-content-center">
+           <!-- <form class="text-center " [formGroup]="frm" (ngSubmit)="submitForm()" >
+              <label  class="col-form-label" for="orders">Payment Method - </label>
+              <select class="bg-light rounded-pill text-dark input-width" formControlName="orders" id="orders" (change)="selectEventBystatus($event.target.value)">
+                <option *ngFor="let order of orders; let i = index" [value]="orders[i].name">
+                  {{orders[i].name}}
+                </option>
+              </select>
+
+              <div class="form-group text-center">
+                <label for="recipient-name" class="col-form-label">Account Name</label>
+                <input type="text" minlength="3" maxlength="50" required formControlName="Acname" class="form-control" placeholder="Key" aria-label="" aria-describedby="">
+              </div>
+              <div class="form-group" *ngIf="isActivemob">
+                <label for="recipient-name" class="col-form-label">UPI ID/mobile Number</label>
+                <input type="text" minlength="3" maxlength="50" required formControlName="UPIID" class="form-control" placeholder="Key" aria-label="" aria-describedby="">
+              </div>
+              <div class="form-group" *ngIf="isActivefield">
+                <label for="recipient-name" class="col-form-label">Account Number</label>
+                <input type="text" minlength="3" maxlength="50" required formControlName="AcNumber" class="form-control" placeholder="Key" aria-label="" aria-describedby="">
+              </div>
+              <div class="form-group" *ngIf="isActivefield">
+                <label for="recipient-name" class="col-form-label">IFSC Code</label>
+                <input type="text" minlength="3" maxlength="50" required formControlName="IFSC" class="form-control" placeholder="Key" aria-label="" aria-describedby="">
+              </div>
+              <div class="form-group" *ngIf="isActiveform">
+                <label for="recipient-name" class="col-form-label">Bank Name</label>
+                <input type="text" minlength="3" maxlength="50" required formControlName="Bname" class="form-control" placeholder="Key" aria-label="" aria-describedby="">
+              </div>
+              <div class="form-group" *ngIf="isActiveform">
+                <label for="recipient-name" class="col-form-label">Branch Name</label>
+                <input type="text" minlength="3" maxlength="50" required formControlName="Brname" class="form-control" placeholder="Key" aria-label="" aria-describedby="">
+              </div>
+
+              <div class="mb-2">
+                <button type="button" class="btn btn-primary mr-2">Submit</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">cancel</button>
+               
+              </div>
+            </form>-->
+            <form [formGroup]="form" (ngSubmit)="submitForm()">
+              <label  class="col-form-label" for="orders">Payment Method - </label>
+              <select class="bg-light rounded-pill text-dark input-width  mb-2" formControlName="orders" id="orders" (change)="selectEventBystatus($event.target.value)">
+                <option *ngFor="let order of orders; let i = index" [value]="orders[i].id">
+                  {{orders[i].name}}
+                </option>
+              </select>
+              
+              <div class="form-group" *ngIf="isActiveName">
+                <input class="form-control text-center" type="text" name="Acname" formControlName="Acname" placeholder="Account Name" required>
+              </div>
+              <div class="form-group" *ngIf="isActivemob">
+                <input class="form-control text-center" type="text" name="UPIID" formControlName="UPIID" placeholder="UPIID/Mobile Number" required>
+              </div>
+              <div class="form-group" *ngIf="isActivefield">
+                <input class="form-control text-center" type="text" name="AcNumber" formControlName="AcNumber" placeholder="Account number" required>
+              </div>
+              <div class="form-group" *ngIf="isActivefield">
+                <input class="form-control text-center" type="text" name="IFSC" formControlName="IFSC" placeholder="IFSC Code" required>
+              </div>
+              <div class="form-group" *ngIf="isActiveform">
+               <input class="form-control text-center" type="text" formControlName="Bname" name="Bname" required placeholder="Enter Bank Name">
+              </div>
+              <div class="form-group" *ngIf="isActiveform">
+                <input class="form-control text-center" type="text" formControlName="Brname" name="Brname" required placeholder="Enter Branch Name">
+               </div>
+               <div class="form-group" *ngIf="isActiveFile">
+                <input type='file' id="imageUpload" accept=".png, .jpg, .jpeg" name="file" formControlName="file" (change)="uploadFile($event)" />
+                <!--<div class="error" *ngIf="frmfile.invalid && (frmfile.dirty || frmfile.touched)">
+                    please select screenshot
+                </div>-->
+            </div>
+               
+              <div>
+                  
+              <div>
+              <!-- <button class="login-btn " type="submit"> submit</button> -->
+              <button class="btn btn-success" type="submit">submit</button>
+            
+        </div>
+              </div>
+              <!-- <p class="register-text"><span>New Here? </span><a type="submit" > Just Register</a></p> -->
+              <!-- <button type="submit" class="btn btn-primary">Submit</button>  
+              <div id="recaptcha-container" class="mx-auto"></div>-->
+            </form>
+
+          </div>
+         </div>
+
+<!--<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Enter bank Details</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">Account Name</label>
+            <input type="text" class="form-control" id="recipient-name">
+          </div>
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">UPI ID/mobile Number</label>
+            <input type="text" class="form-control" id="recipient-name">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary">Submit</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">cancel</button>
+       
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="exampleModal1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Enter bank Details</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">Account Name</label>
+            <input type="text" class="form-control" id="recipient-name">
+          </div>
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">UPI ID/mobile Number</label>
+            <input type="text" class="form-control" id="recipient-name">
+          </div>
+          <div class="form-group">
+            <label for="recipient-name" class="col-form-label">IFSC Code</label>
+            <input type="text" class="form-control" id="recipient-name">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary">Submit</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">cancel</button>
+       
+      </div>
+    </div>
+  </div>
+</div>
+
+          
+
+<div class="modal fade" id="exampleModal2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="exampleModalLabel">Enter bank Details</h5>
+<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+<span aria-hidden="true">&times;</span>
+</button>
+</div>
+<div class="modal-body">
+<form>
+<div class="form-group">
+<label for="recipient-name" class="col-form-label">Account Name</label>
+<input type="text" class="form-control" id="recipient-name">
+</div>
+<div class="form-group">
+<label for="recipient-name" class="col-form-label">UPI ID/mobile Number</label>
+<input type="text" class="form-control" id="recipient-name">
+</div>
+<div class="form-group">
+<label for="recipient-name" class="col-form-label">Bank Name</label>
+<input type="text" class="form-control" id="recipient-name">
+</div>
+<div class="form-group">
+  <label for="recipient-name" class="col-form-label">Branch Name</label>
+  <input type="text" class="form-control" id="recipient-name">
+  </div>
+</form>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-primary">Submit</button>
+<button type="button" class="btn btn-secondary" data-dismiss="modal">cancel</button>
+
+</div>
+</div>
+</div>
+</div>-->
+
+
+
+
+
+
+           
+            

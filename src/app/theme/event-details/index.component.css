@@ -1,0 +1,136 @@
+.row1 {
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: -12px;
+    padding-right: -24px;
+}
+
+.setting-btn {
+    width: 35px;
+    height: 35px;
+    margin-left: 6px;
+}
+
+.market-name {
+    font-size: 16px;
+    padding: 6px;
+    margin-left: 1px;
+}
+
+.bets-btn1 {
+    width: 30px;
+    padding-top: 5px;
+    padding-left: 4px;
+    /* border-left: 1px solid #fff; */
+    /* border-top-right-radius: 10px; */
+    font-size: 10px;
+    margin-top: 0px;
+    height: 25px;
+}
+
+.bets-btn {
+    width: 30px;
+    padding-top: 5px;
+    padding-left: 4px;
+    border-left: 1px solid #fff;
+    /* border-top-right-radius: 10px; */
+    font-size: 10px;
+    margin-top: 0px;
+    height: 25px;
+}
+
+.position-btn {
+    width: 50px;
+    /* border-top-left-radius: 10px; */
+    font-size: 10px;
+    border-width: 0px;
+    height: 25px;
+    margin-top: 0px;
+    margin-left: 10px;
+}
+
+.back-head {
+    width: 60px;
+    margin-left: 4px;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+}
+
+.ln-h {
+    line-height: 0;
+}
+
+.iframe-scoreboard {
+    height: 20vh;
+}
+
+.mdi:before,
+.mdi-set {
+    margin-left: -5px;
+    display: inline-block;
+    font: normal normal normal 12px/1 "Material Design Icons";
+    font-size: inherit;
+    text-rendering: auto;
+    line-height: inherit;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.fa-toggle-on:before {
+    margin-left: -5px;
+}
+
+.mdi-bookmark-check:before {
+    content: "\F0C1";
+    display: none;
+}
+
+.mdi-chart-bar:before {
+    content: "\F128";
+    display: none;
+}
+
+@media (max-width:361px) {
+    .market-name {
+        font-size: 10px;
+        padding: 6px 2px;
+    }
+    .setting-btn {
+        width: 20px;
+        height: 25px;
+        margin-left: 2px;
+        margin-top: 0px;
+    }
+}
+
+.back-head {
+    width: 50px;
+    margin-left: 2px;
+    border: none;
+    background: transparent;
+    font-size: 10px;
+}
+
+@media only screen and (min-width: 362px) and (max-width: 767px) {
+    .iframe-scoreboard {
+        height: 25vh;
+    }
+    .setting-btn {
+        width: 20px;
+        height: 25px;
+        margin-left: 2px;
+        margin-top: 0px;
+    }
+    .market-name {
+        font-size: 12px;
+        padding: 6px auto;
+    }
+    .back-head {
+        width: 60px;
+        margin-left: 4px;
+        border: none;
+        background: transparent;
+        font-size: 14px;
+    }
+}

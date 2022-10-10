@@ -1,0 +1,44 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+  <div class="row justify-content-between">
+
+     <div class="col-xl-12 py-2 ctm-datables">
+      <table id="{{dataTableId}}" class="table w-100 h-100 nowrap table-hover" >
+        <thead class="bg-danger">
+        <tr class="text-white">
+          <th data-toggle="true">#</th>
+          <th>Market Name</th>
+          <th>Mtype</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr *ngFor="let item of aList; let i = index;">
+          <td>{{ i + page.start }}</td>
+          <td>{{item.name}}</td>
+          <td>{{item.username}}</td>
+          <td class="sm-buttons" nowrap="nowrap">
+            <div>
+              <a (click)="doStatusUpdate(item.id, 1)" class="btn btn-xs text-light border-0 bg-{{item.isBlock.class1}}" title="{{item.isBlock.text}}">
+                <i class="mdi {{item.isBlock.class2}}"></i>
+              </a>
+              <a (click)="doStatusDelete(item.id)" class="btn btn-xs text-light border-0 bg-danger" title="Delete">
+                <i class="mdi mdi-delete"></i>
+              </a>
+              <a routerLink="/users/action/reset-password/{{item.id}}" class="btn btn-xs btn-rp" title="Reset Password">RP</a>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+        
+      </table>
+    </div> 
+    <!-- end .table-responsive-->   
+  
+
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->

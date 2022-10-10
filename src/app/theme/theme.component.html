@@ -1,0 +1,42 @@
+<div  id="wrapper">
+  <app-header></app-header>
+  <app-left-sidebar></app-left-sidebar>
+  <div class="content-page back-change">
+    <div class="content">
+
+      <div class="container-fluid marquee-bg ">
+        <div class="row">
+          <div class="col-12">
+            <em> <marquee class="marquee-text" onmouseout="start()" onmouseover="stop()">
+              Clear your browser history for smooth browsing..... Bet place started in all live game!! .. iIf your balance is 0 contacts your parent … Everyone default password is 123456 !!!thank you
+            </marquee> </em>
+            <!-- <button type="button" class="btn-cmtry" data-toggle="modal" data-target="#AdminComm">
+              <i class="fa fa-bullhorn"></i>
+            </button> -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="AdminComm" tabindex="-1" role="dialog" aria-labelledby="AdminComm" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content border border-light rounded-0">
+            <div class="modal-header p-1 rounded-0">
+              <h5 class="modal-title font-weight-bold text-uppercase" id="AdminCommLabel">Commentary</h5>
+              <button aria-label="Close" class="close text-danger" data-dismiss="modal" type="button">
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <div class="modal-body bg-dark">
+              <div class="text-light text-capitalize" [innerHTML]="lastcommData"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>
+
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="{{loaderColor}}" type="ball-scale-multiple" fullScreen="true"><p style="color: white" > Loading... </p></ngx-spinner>

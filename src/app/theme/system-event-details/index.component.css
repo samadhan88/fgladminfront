@@ -1,0 +1,80 @@
+.setting-btn {
+    width: 35px;
+    height: 35px;
+    margin-left: 6px;
+}
+
+.market-name {
+    font-size: 16px;
+    padding: 6px;
+    margin-left: 5px;
+}
+
+.bets-btn1 {
+    width: 100px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-size: 16px;
+}
+
+.bets-btn {
+    width: 100px;
+    border-left: 1px solid #fff;
+    border-top-right-radius: 10px;
+    font-size: 16px;
+}
+
+.position-btn {
+    width: 100px;
+    border: none;
+    border-top-left-radius: 10px;
+    font-size: 16px;
+    border-width: 0px;
+}
+
+.back-head {
+    width: 60px;
+    margin-left: 4px;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+}
+
+@media (max-width:361px) {
+    .market-name {
+        font-size: 12px;
+        padding: 6px 9px;
+    }
+    .setting-btn {
+        width: 30px;
+        height: 30px;
+        margin-left: 6px;
+    }
+}
+
+.back-head {
+    width: 60px;
+    margin-left: 4px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+@media only screen and (min-width: 362px) and (max-width: 767px) {
+    .setting-btn {
+        width: 30px;
+        height: 30px;
+        margin-left: 6px;
+    }
+    .market-name {
+        font-size: 12px;
+        padding: 6px 9px;
+    }
+    .back-head {
+        width: 60px;
+        margin-left: 4px;
+        border: none;
+        background: transparent;
+        font-size: 14px;
+    }
+}

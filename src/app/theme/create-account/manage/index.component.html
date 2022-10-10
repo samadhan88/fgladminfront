@@ -1,0 +1,349 @@
+
+<div class="modal" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Image preview</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+  <span aria-hidden="true">&times;</span>
+</button>
+            </div>
+            <div class="modal-body p-0">
+                <!-- Image preview -->
+                <div class="text-center">
+                    <img class="screenshot" [src]="imageSrc">
+                </div>
+                <!--<div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="showModal()">Close</button>
+                <button type="button" class="btn btn-primary" (click)="fnAddDeploytment()">Save changes</button>
+            </div>-->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+
+    <div class="row justify-content-between">
+
+        <div class="col-12 align-items-center py-1">
+            <h4 class="page-title pull-left">
+                {{title}}
+            </h4>
+            <a routerLink="{{createUrl}}" class="btn btn-xs btn-danger font-weight-bold text-uppercase pull-right create-btn">Create New</a>
+        </div>
+
+        <div class="col-xl-12 py-2 ctm-datables">
+
+            <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+
+                <thead class="bg-danger">
+                    <tr class="text-white">
+                        <th>ID</th>
+                        <th>NAME</th>
+                        <th>ACCOUNT NAME</th>
+                        <th class="text-center">MOBILE/UIPID/ACCOUNT NUMBER</th>
+                        <th>BANK NAME</th>
+                        <th>BRANCH NAME</th>
+                        <th>IFSC CODE</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of aList; let i = index;">
+                        <td>{{item.id }}</td>
+                        <td>{{item.name}}</td>
+                        <td>{{item.AccountName}}</td>
+                        <td *ngIf="item?.AccountNum != null">{{item.AccountNum}}</td>
+                        <td  *ngIf="item?.AccountNum == null"><button type="button" class="btn btn-success m-1" (click)="viewImage(item.image)" data-toggle="modal" data-target="#exampleModal"> view
+                            </button></td>
+                        <td>{{item.bankName}}</td>
+                        <td>{{item.branchName}}</td>
+                        <td>{{item.IfscCode}}</td>
+                       <td>
+                        <a (click)="doStatusUpdate(item)" class="btn btn-xs text-light rounded border-0 bg-{{item.isBlock.class1}}" title="{{item.isBlock.text}}">
+                            <i class="mdi {{item.isBlock.class2}}"></i>
+                        </a>
+                        <a (click)="deleteBankdetail(item.id)" class="btn btn-xs rounded text-light border-0 btn-d mx-1 bg-success" title="Delete">
+                            <i class="mdi mdi-delete"></i>
+                        </a>
+                        <a (click)="getBankdetail(item)" data-toggle="modal" data-target="#edit"  class="btn btn-xs rounded text-light border-0 btn-d mx-1 bg-success" title="Edit">
+                            <i class="mdi mdi-pencil"></i>
+                        </a>
+
+  
+  <!-- Modal -->
+  <div class="modal fade" id="edit" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Update bank Details</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="form" (ngSubmit)="updateBankdetail()">
+                
+                
+              <!--<select class="bg-light rounded-pill text-dark input-width" name="orders" formControlName="orders">
+                <option *ngFor="let order of orders; let i = index" [value]="orders[i].id">
+                  {{orders[i].name}}
+                </option>
+              </select>-->
+              <div class="form-group">
+                <label  class="col-form-label" for="orders">Payment Method - </label>
+                <input class="form-control text-center" type="text" name="orders" formControlName="orders" placeholder="Payment mode" required>
+              </div>
+
+                <div class="form-group" *ngIf="isActiveAcc">
+                    <input class="form-control text-center" type="text" name="Acname" formControlName="Acname" placeholder="Account Name" required>
+                  </div>
+                  <!--<div class="form-group" *ngIf="isActivemob">
+                    <input class="form-control text-center" type="text" name="UPIID" formControlName="UPIID" placeholder="UPIID/Mobile Number" required>
+                  </div>-->
+                  <div class="form-group" *ngIf="isActivemob">
+                    <input class="form-control text-center" type="text" name="AcNumber" formControlName="AcNumber" placeholder="Account number" required>
+                  </div>
+                  <div class="form-group" *ngIf="isActivefield">
+                    <input class="form-control text-center" type="text" name="IFSC" formControlName="IFSC" placeholder="IFSC Code" required>
+                  </div>
+                  <div class="form-group" *ngIf="isActiveform">
+                   <input class="form-control text-center" type="text" formControlName="Bname" name="Bname" required placeholder="Enter Bank Name">
+                  </div>
+                  <div class="form-group" *ngIf="isActiveform">
+                    <input class="form-control text-center" type="text" formControlName="Brname" name="Brname" required placeholder="Enter Branch Name">
+                   </div>
+                   <div class="form-group" *ngIf="isActivefile">
+                    <input type='file' id="imageUpload" accept=".png, .jpg, .jpeg" name="file" formControlName="file" (change)="uploadFile($event)" />
+                </div>
+<div class="d-flex justify-content-center">
+    <button class="btn bg-success mx-2" type="submit" > Submit </button>   
+    <!--<button type="button"  class="btn btn-primary">Submit </button>-->
+  <button type="button" class="btn bg-danger" data-dismiss="modal">Cancel</button>
+</div>
+             
+                
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+                        
+                        <a (click)="updateDepositStatus(item)" class="btn btn-xs rounded text-light border-0 bg-{{item.Dstatus.class1}}" title="cash Depoit" target="_blank">CD</a>
+                        <a (click)="updateWithdrawStatus(item)" class="btn btn-xs rounded text-light border-0 bg-{{item.Wstatus.class1}}" title="cash withdraw" target="_blank">CW</a>
+                        <a routerLink="/reports/chip-history/{{item.id}}" class="btn btn-xs rounded bg-danger btn-ch mx-1" title="Chip Statement" target="_blank">PAY</a>
+                       </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+  
+</div>
+<!-- 
+<div class="modal fade modal-s1 modal-one clear-settlement" tabindex="-1" role="dialog" aria-labelledby="myCenterModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark">
+                <h4 class="modal-title text-light" id="myCenterModalLabel"><b>{{keyName}}</b></h4>
+                <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="frm" (ngSubmit)="submitForm()">
+                    <div class="form-group mb-3">
+                        <label>Value</label>
+                        <div class="input-group">
+                            <textarea required formControlName="value" class="form-control"></textarea>
+                            <em class="show-error" *ngIf="frmValue.invalid && (frmValue.dirty || frmValue.touched)">Invalid Value!</em>
+                        </div>
+                        <p class="form-refer-text"> Value | Ex test </p>
+                    </div>
+
+                    <div class="form-group text-center">
+                        <div class="button-list">
+                            <button [ngClass]="{'disabled': !frm.valid }" type="submit" class="btn btn-success btn-md">Submit</button>
+                            <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true" id="close-settlement">Close</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+   
+    </div>
+   
+</div>
+
+
+
+<div class="modal fade modal-msetting modal-one" tabindex="-1" role="dialog" aria-labelledby="myCenterModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body row justify-content-between bg-light border border-danger font-weight-bold ">
+                <div class="col-xl-12 ctm-form">
+                    <div class="modal-header bg-dark">
+                        <h4 class="modal-title text-light" id="myCenterModalLabel"><b>{{keyName}}</b></h4>
+                        <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-xl-12">
+                            <div class="ctm-form-div">
+                                <form [formGroup]="frmSetting" (ngSubmit)="submitForm()">
+
+                                    <div class="col-xl-12 row" *ngIf="keyName === 'FOOTBALL_EVENT_SETTING' || keyName === 'TENNIS_EVENT_SETTING' || keyName === 'CRICKET_EVENT_SETTING' ">
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label>Max Odd Limit</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" required formControlName="Max_odd_limit" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="maxOddLmt.invalid && (maxOddLmt.dirty || maxOddLmt.touched)">Value
+                          Invalid !</em>
+                                            </div>
+                                            <p class="form-refer-text"> Max Odd Limit | Ex 1000</p>
+                                        </div>
+
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label>Event Max Profit All Limit</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" required formControlName="Event_Max_profit_all_limit" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="eventMaxProfitAllLimit.invalid && (eventMaxProfitAllLimit.dirty || eventMaxProfitAllLimit.touched)">value
+                          Invalid !</em>
+                                            </div>
+                                            <p class="form-refer-text">Event Max Profit All Limit | Ex 10000</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-12 row">
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label>Min Stack</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" required formControlName="Min_stack" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="minStack.invalid && (minStack.dirty || minStack.touched)">Value
+                          Invalid !</em>
+                                            </div>
+                                            <p class="form-refer-text">Min Stake | Ex 1000</p>
+                                        </div>
+
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label>Max Stack</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" required formControlName="Max_stack" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="maxStack.invalid && (maxStack.dirty || maxStack.touched)">Value
+                          Invalid !</em>
+                                            </div>
+                                            <p class="form-refer-text">Max Stake | Ex 1000</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12 row" *ngIf="keyName !== 'FOOTBALL_EVENT_SETTING' && keyName !== 'TENNIS_EVENT_SETTING' && keyName !== 'CRICKET_EVENT_SETTING' ">
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label *ngIf="keyName !== 'METER_SETTING'">Market Max Profit Limit</label>
+                                            <label *ngIf="keyName === 'METER_SETTING'">Market Max Expose Limit</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" maxlength="100" formControlName="Max_profit_limit" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="maxProfitLmt.invalid && (maxProfitLmt.dirty || maxProfitLmt.touched)">Value Invalid
+                          !</em>
+                                            </div>
+                                            <p class="form-refer-text">Market Max Profit Limit | Ex 10000</p>
+                                        </div>
+
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label>Bet Delay</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" formControlName="Bet_delay" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="betDelay.invalid && (betDelay.dirty || betDelay.touched)">Value
+                          Invalid !</em>
+                                            </div>
+                                            <p class="form-refer-text">Bet Delay | Ex 1 Second</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12 row" *ngIf="keyName === 'FOOTBALL_EVENT_SETTING' || keyName === 'TENNIS_EVENT_SETTING' || keyName === 'CRICKET_EVENT_SETTING' ">
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label>Max Profit All Limit</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" formControlName="Max_profit_all_limit" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="maxProfitAllLmt.invalid && (maxProfitAllLmt.dirty || maxProfitAllLmt.touched)">Value
+                          Invalid !</em>
+                                            </div>
+                                            <p class="form-refer-text">Max Profit All Limit | Ex 10000</p>
+                                        </div>
+                                        <div class="form-group mb-3 col-xl-6">
+                                            <label>Bet Delay</label>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">
+                            <i class="fas fa-user"></i>
+                          </span>
+                                                </div>
+                                                <input type="number" formControlName="Bet_delay" class="form-control" placeholder="Enter value" aria-label="" aria-describedby="">
+                                                <em class="show-error" *ngIf="betDelay.invalid && (betDelay.dirty || betDelay.touched)">Value
+                          Invalid !</em>
+                                            </div>
+                                            <p class="form-refer-text">Bet Delay | Ex 1 Second</p>
+                                        </div>
+                                    </div>
+                                </form>
+
+                            </div>
+                            <div class="modal-footer justify-content-center">
+                                <div class="form-group">
+                                    <div class="button-list">
+                                        <button class="btn btn-success btn-md" (click)="submitForm()" [ngClass]="{'disabled': !frmSetting.valid}">Submit</button>
+                                        <a class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true" id="modal-msetting">Cancel</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </div>
+  
+</div> -->
+
+
+
+
+

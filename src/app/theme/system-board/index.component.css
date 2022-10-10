@@ -1,0 +1,83 @@
+.dashmenu {
+    flex-wrap: nowrap;
+    display: inline-flex;
+}
+
+.dashmenu span {
+    vertical-align: middle;
+}
+
+.dashmenu a {
+    font-size: 14px;
+    white-space: nowrap;
+    padding: 3px 15px 10px 15px;
+    vertical-align: middle;
+}
+
+.dashmain li:hover {
+    background: #41EEEC;
+    color: black;
+}
+
+.dashmain li {
+    height: 40px;
+    color: white;
+    width: auto;
+    margin-right: 10px;
+    background: #414747;
+}
+
+.dashmain {
+    flex-wrap: nowrap;
+    overflow: scroll;
+    position: sticky;
+    right: 0;
+    left: 300px;
+    display: flex;
+}
+
+.dash-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.rate-row {
+    margin-left: 0px;
+}
+
+
+/* .first-odd{
+  border-top-left-radius:15px;
+  border-bottom-left-radius:15px;
+
+ }
+ .last-odd{
+  border-top-right-radius:15px;
+  border-bottom-right-radius:15px;
+
+ } */
+
+@media (max-width: 767.98px) {
+    .rate-row {
+        margin-left: 10px;
+    }
+    .dashmain {
+        flex-wrap: nowrap;
+        overflow: scroll;
+        position: absolute;
+        right: 0;
+        left: 0;
+        display: flex;
+    }
+    .dashmenu a {
+        display: flex;
+        padding: 6px 15px 10px 15px;
+    }
+    .dashmenu span {
+        vertical-align: middle;
+        padding: 3px 0px;
+    }
+    .dash-div .bg-danger {
+        margin-top: 35px;
+    }
+}

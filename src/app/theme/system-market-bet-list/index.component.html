@@ -1,0 +1,107 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+  <div class="row justify-content-between ">
+
+    <!--back & create-->
+    <div class="col-7 bg-danger py-1">
+      <h4 class="page-title text-light">
+        <!--<a class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+          <i class="mdi mdi-arrow-left"></i> Back
+        </a>-->
+        {{title}}
+        
+        <a class="btn-filter collapsed float-right d-block d-sm-none" data-toggle="collapse" href="#filter"
+          aria-expanded="false" aria-controls="filter">
+          <i class="mdi mdi-filter pr-0"></i>
+        </a>
+      </h4>
+    </div>
+    <div class="col-5 text-right bg-danger py-1">
+    </div>
+    <!--back & create-->
+
+    <div class="col-xl-12 py-2 ctm-datables" >
+
+      <!-- search bar -->
+      <div class="collapse" id="filter">
+      <div class="row py-1 mb-2 align-items-center mx-0 border-bottom border-danger">
+        <div class="col-xl-8">
+          <div class="row">
+            <div class="col-xl-12">
+              <form [formGroup]="frm" (ngSubmit)="submitForm()" >
+                <div class="form-row align-items-center">
+                  <div class="col-xl-3 col-6 mb-1">
+                    <input placeholder="enter client" type="text" required formControlName="client" class="form-control">
+                  </div>
+                  <div class="col-xl-3 col-6 mb-1">
+                    <input placeholder="enter runner" type="text" required formControlName="runner" class="form-control">
+                  </div>
+                  <div class="col-xl-2 col-12 mb-1">
+                    <div class="input-group">
+                      <button type="submit" class="btn btn-dark">Search</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 text-right">
+          <div class="button-list">
+            <div class="dt-buttons btn-group">
+              <button *ngIf="betIdsArr.length != 0" type="button" class="btn btn-danger" (click)="doBetDelete()">
+                Delete All Selected
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <!-- search bar -->
+    <div class="table-responsive t-height-46" infiniteScroll [infiniteScrollDistance]="2" [infiniteScrollThrottle]="10"
+         [immediateCheck]="true" [alwaysCallback]="true" [scrollWindow]="false" (scrolled)="onScroll()">
+      <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+        <thead class="bg-danger">
+        <tr class="text-white">
+          <th>#</th>
+          <th>Bet ID</th>
+          <th>Runner</th>
+          <th>Client</th>
+          <th>Price</th>
+          <th>Rate</th>
+          <th>Stake</th>
+          <th>P&L</th>
+          <th>IP</th>
+          <th>Master</th>
+          <th>Time</th>
+          <th *ngIf="cUserData?.role === 'ADMIN'">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of aList; let i = index;" [ngClass]="{ 'bg-red': item.bType == 'lay' || item.bType == 'no' || item.bType == 'LAY' || item.bType == 'NO','bg-blue': item.bType == 'yes' || item.bType == 'back' || item.bType == 'YES' || item.bType == 'BACK' }">
+          <td>{{ i + page.start }}</td>
+          <td>{{ getLastChar(item?.id?.$oid) }}</td>
+          <td>{{item.runner}}</td>
+          <td>{{item.client}}</td>
+          <td>{{item.price}}</td>
+          <td>{{item.rate}}</td>
+          <td>{{item.stake}}</td>
+          <td>{{item.pl}}</td>
+          <td>{{item.ip}}</td>
+          <td>{{item.master}}</td>
+          <td>{{item.time}}</td>
+          <td *ngIf="cUserData?.role === 'ADMIN'">
+            <i (click)="pushDelete(item?.id?.$oid)" [ngClass]="{ 'mdi-delete' : !checkBetId(item?.id?.$oid), 'mdi-check' : checkBetId(item?.id?.$oid) }" class="mdi btn btn-xs btn-danger"></i>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+      <div><span>Showing 1 to {{loadCount}} of {{totalCount}} entries</span></div>
+    </div>
+
+  </div>
+  <!-- end row -->
+
+</div> <!-- container -->

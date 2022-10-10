@@ -1,0 +1,163 @@
+.balance-details{
+        
+    height: 50px;
+    /* margin: 0px 15px; */
+    color: #FFFFFF;
+}
+
+.user-box button i{
+    margin-right: 5px;
+}
+.user-box button{
+    background: red;
+}
+
+.setting-btn {
+    width: 140px;
+    /* background: transparent url('../image/Group\ 49.png') 0% 0% no-repeat padding-box; */
+    background: #000;
+    margin-top: 15px;
+    margin-left: 20px;
+    
+    height: 40px;
+    border-radius: 20px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+/* .setting-img{
+    float: left;
+  
+}
+.setting-text{
+   
+    padding-top: 13px;
+} */
+.setting-btn img{
+    width: 20px;
+    height: 20px;
+}
+
+.logout-all{
+    cursor: pointer;
+}
+
+
+
+
+.profile {
+    width: 187px;
+    height: 190px;
+    /* border: 1px solid #16ACAB; */
+    border-radius: 4px;
+    margin-top: 20px;
+    margin-left: 28px;
+    /* background: url(/../../../assets/image/bg.png); */
+}
+
+.profile-img {
+    opacity: 1;
+    margin-top: -30px;
+    margin-left: 55px;
+    width: 73px;
+    height: 76px;
+}
+
+
+.profile p {
+    font: normal normal normal 14px/19px Roboto;
+    letter-spacing: 0px;
+   
+    opacity: 1;
+    margin-top: 6px;
+    width: 180px;
+    height: 19px;
+}
+
+.player-name {
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.balance {
+    background: transparent linear-gradient(225deg, #000000 0%, #3A3A3A 12%, #000000 27%, #0E1011 100%) 0% 0% no-repeat padding-box;
+    
+    border-radius: 4px;
+    opacity: 1;
+   margin: 6px;
+    width: 171px;
+    height: 52px;
+    text-align: left;
+    margin-top: 8px;
+}
+
+
+/* 
+.balance p span {
+    text-decoration: none;
+    text-transform: none;
+    font: normal normal normal 14px/19px Roboto;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    opacity: 1;
+    margin-left: 3px;
+    width: 50px;
+    height: 19px;
+} */
+
+
+
+
+.logout {
+    width: 140px;
+    /* background: transparent url('../image/Group\ 49.png') 0% 0% no-repeat padding-box; */
+    background: #000;
+    margin-top: 15px;
+    margin-left: 20px;
+   
+    height: 40px;
+    border-radius: 20px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+}
+
+.option{
+    padding: 0px 0px 0px 0px;
+    color: #fff;
+    font-weight: 800;
+    margin-top: 35px;
+    margin-left: 6px;
+    width: auto;
+    
+}
+
+.option li{
+  
+    width: 200px;
+
+}
+
+
+
+
+
+
+
+
+@media (max-width: 768px){
+    
+    .nav-second-level li a,
+    .nav-thrid-level li a {
+        color: #fff;
+        text-transform: capitalize;
+        display: block;
+        padding: 13px 12px;
+        position: relative;
+        transition: all .4s;
+        
+        font-size: 14px;
+        
+        font-weight: 500;
+       
+    }
+}

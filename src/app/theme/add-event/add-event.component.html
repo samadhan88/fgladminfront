@@ -1,0 +1,42 @@
+
+<div >
+              <ul *ngIf="mainMenuList" class="metismenu" id="side-menu">
+                <li *ngFor="let item of mainMenuList" class="bg-dark" >
+
+                  <a  class="mainmenuother activemenu" (click)="getDataList( item.slug,item.url)" id="{{item.id}}">
+                        <span> {{item.title}} </span>
+                        <i class="fas fa-caret-down"> </i>                
+                      </a>
+                      <div  class="table-responsive my-1">
+                  <div *ngIf="eventList.length != 0 && item.slug === dataList[0].name " class="table-responsive my-1">
+                  <table  class="mb-0 table table-borderless dark-table-ui finder-table table-centered ctm-datables">
+            <thead >
+            <tr >
+              <th>EventId  </th>
+              <th>Name</th>
+              <th>Competation Name</th>
+              <th>Time</th>
+              <th>Add</th>
+              <th>Refresh</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item2 of eventList;">
+              <td>{{item2.eventId}} </td>
+              <td>{{item2.name}}</td>
+              <td>{{item2.league}}</td>
+              <td>{{item2.time*1000 | date:'M/d/yyyy HH:mm:ss'}}</td>
+              <td><button type="submit"><i _ngcontent-lnk-c7="" class="fa fa-plus" (click)="addLink(item2)"></i></button></td>
+              <td> <button type="submit"><i class="icon-refresh"></i></button> </td>
+            </tr>
+            </tbody>
+          </table>
+           </div>
+            </div>
+
+                </li>
+              </ul>
+
+    </div>
+
+

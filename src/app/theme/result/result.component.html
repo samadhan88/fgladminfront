@@ -1,0 +1,140 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+  <div class="row justify-content-between ">
+
+    <!--back & create-->
+    <div class="col-12 py-1">
+      <h4 class="page-title">
+        <!--<a class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+            <i class="mdi mdi-arrow-left"></i> Back
+          </a>-->
+        {{title}}
+
+        <!-- <a class="btn-filter collapsed float-right d-block d-sm-none" data-toggle="collapse" href="#filter"
+          aria-expanded="false" aria-controls="filter">
+          <i class="mdi mdi-filter pr-0"></i>
+        </a> -->
+      </h4>
+    </div>
+<div class="input-group col  ">
+    <input type="text" class="form-control user-search-val my-2 option col-md-4 col-sm-8 text-center" placeholder="Enter any EventId " [(ngModel)]="placeId">
+              <div class="input-group-prepend ">
+      <button class="btn m-2 rounded-pill px-4 btn-r text-white" type="button" (click)="searchByEventId(placeId)">Submit</button>
+               </div>
+    </div>
+
+
+
+    <!-- <form class="form-inline user-box input-group">
+      <div class="form-group mx-sm-3 m-2">
+        <input type="text" class="form-control user-search-val"  placeholder="Enter Event ID" [(ngModel)]="placeId">
+      </div>
+      <button type="button" class="btn m-2 rounded-pill px-4 text-white" (click)="searchByEventId(placeId)">Submit</button>
+    </form> -->
+
+    <!--back & create-->
+
+    <div class="col-xl-12 py-2 ctm-datables" >
+
+      <!-- search bar -->
+      <!-- <div class="collapse" id="filter">
+        <div class="row py-1 mb-2 align-items-center mx-0 border-bottom border-danger">
+          <div class="col-xl-12">
+            <div class="row">
+              <div class="col-xl-7">
+                <form [formGroup]="frm" (ngSubmit)="submitForm()">
+                  <div class="form-row align-items-center">
+                    <div class="col-xl-3 col-6 mb-1">
+                      <input type="date" required formControlName="start" class="form-control">
+                    </div>
+                    <div class="col-xl-3 col-6 mb-1">
+                      <div class="input-group">
+                        <input type="date" required formControlName="end" class="form-control">
+                      </div>
+                    </div>
+                    <div class="col-xl-2 col-12 mb-1">
+                      <button [ngClass]="{'disabled': !frm.valid }" type="submit"
+                        class="btn btn-dark w-100">Search</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="col-xl-5 text-right px-0 mx-0">
+                <div class="button-list">
+                  <div class="dt-buttons btn-group">
+                    <button type="button" (click)="filters('today')" class="btn btn-secondary mr-1" title="Today">
+                      <span>Today</span>
+                    </button>
+                    <button type="button" (click)="filters('week')" class="btn btn-secondary mr-1" title="1 Week">
+                      <span>1 Week</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <!-- search bar -->
+      <table *ngIf="isDefault" class="table w-100 nowrap table-hover">
+        <thead class="bg-danger">
+          <tr class="text-white">
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Please Enter Eventid in above input box for seen your profit loss entry !</td>
+          </tr>
+        </tbody>
+      </table>
+      <table *ngIf="!isDefault" id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+        <thead class="bg-danger">
+          <tr class="text-white">
+            <th>#</th>
+            <th>Event Id</th>
+            <th>Event Name</th>
+            <th>Market Id</th>
+            <th>Market Name</th>
+            <!-- <th>Description</th> -->
+            <th>Date</th>
+            <!-- <th>Result</th> -->
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of aList; let i = index;">
+            <td>{{i + page.start}}</td>
+            <td>{{item.eventId}}</td>
+            <td>{{item.eventName}}</td>
+            <td>{{item.marketId}}</td>
+            <td>{{item.marketName}}</td>
+            <!-- <td>{{item.description}}</td> -->
+            <td>{{item.date}}</td>
+            <!-- <td><strong>{{item.result}}</strong></td> -->
+            <td>
+              <div *ngIf="item.game_over === 1 || item.game_over === 2 && item.recall === 0 && item.admin_recall_status === 1">
+                <button class="btn btn-go btn-xs btn-secondary m-0"
+                  (click)='gameOver(item)'>Game Over</button>
+
+                <button (click)='abundant(item)'
+                  class="btn btn-xs btn-ab border-0 text-light text-uppercase m-0">Abundant</button>
+              </div>
+              <div *ngIf="item.game_over === 1 || item.game_over === 2 && item.admin_recall_status === 0">
+                <button class="btn btn-xs btn-gr btn-secondary m-0" (click)='gameRecall(item.marketId,item.eventId,item.mType)'>Game Recall</button>
+
+                <button class="btn btn-xs border border-dark text-white text-uppercase m-0 btn-r">Result
+                  : {{item.result}}</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->

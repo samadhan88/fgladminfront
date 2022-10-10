@@ -1,0 +1,142 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+.android-anchor{
+    position: absolute;
+    bottom: 5%;
+    left: 3%;
+}
+
+.login{
+    background: #000;
+    /* background-image: url('/assets/img/Image\ 1.png'); */
+    background-size: cover;
+    height: 100vh;
+    width: 100%;
+   
+    /* align-items: center;
+  display: grid;
+    background-repeat: no-repeat;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    place-items: center; */
+    background-repeat: no-repeat;
+	display: grid;
+	background-position:center;
+	
+    
+
+}
+
+.border{
+
+  
+    border-radius: 22px;
+    margin: 117px 181px 17px 427px;
+    width: 70%;
+    height: 80%;
+}
+.betfire{
+    width: 150px;
+    height: 50px;
+}
+
+
+@media (max-width:767.98px) {
+    
+    .login{
+        background: #000;
+        background-image: url('/assets/img/Image\ 1.png');
+        background-size: cover;
+        height: 100vh;
+        align-items: center;
+      
+      
+    }
+    .betfire{
+        width: 100px;
+        height: 40px;
+    }
+    .border{
+        /* border: 2px solid #059796; */
+        border: none;
+    border-radius: 22px;
+  align-items: center;
+    /* margin: 18px auto; */
+    margin: 0%;
+    width: 300px;
+    height: 376px;
+
+    
+    }
+
+    .login-card .form-center {
+    
+      
+        background: transparent;
+        align-items: center;
+        border: none;
+        position: fixed;
+    }
+
+
+    .group button{
+        margin-top: 38px;
+    }
+    .group input {
+        font-size: 14px;
+        padding: 10px 10px 10px 10px;
+        display: block;
+        text-align: center;
+        width: 90%;
+       
+        background: #000000;
+        color: #fff;
+        border-radius: 50px;
+        margin-top: 20px;
+        width: 302px;
+height: 62px;
+        
+    }
+    .login-card .row form .form-center .caution p{
+        margin-top: 30px;
+        font-size: 13px;
+        text-align: center;
+        /* width: 192px; */
+  
+    }
+  
+    
+    .group input::placeholder{
+        text-transform: capitalize;
+        color: #fff;
+    }
+    .group input:focus {
+        outline: none;
+    }
+    
+    /* LABEL ======================================= */
+    
+    .group label {
+        color: #fff;
+        font-size: 18px;
+        font-weight: normal;
+        position: absolute;
+        pointer-events: none;
+        left: 5px;
+        top: 5px;
+        transition: 0.2s ease all;
+        -moz-transition: 0.2s ease all;
+        -webkit-transition: 0.2s ease all;
+    }
+    .group label i{
+        color: #fff;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+   
+}

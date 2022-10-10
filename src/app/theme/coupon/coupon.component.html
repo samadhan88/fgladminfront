@@ -1,0 +1,126 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+    <div class="row justify-content-between">
+  
+      <!--back & create-->
+      <div class="col-7 py-1">
+        <h4 class="page-title">
+          <!--<a class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+            <i class="mdi mdi-arrow-left"></i> Back
+          </a>-->
+          coupons
+        </h4>
+      </div>
+      <div class="col-5 text-right py-1">
+        <a   routerLink="create" class="btn btn-xs btn-danger font-weight-bold text-uppercase create-btn" >Create New</a>
+      </div>
+      <!--back & create-->
+  
+      <div class="col-xl-12 py-2 ctm-datables">
+        <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+          <thead class="bg-danger">
+          <tr class="text-white">
+            <th  class="text-center">System Id</th>
+            <th  class="text-center">Coupon name</th>
+            <th  class="text-center">coupon value</th>
+            <th  class="text-center">total  allowed coupons</th>
+            <th  class="text-center" >total used coupons</th>
+            <th  class="text-center">action</th>
+          </tr>
+          </thead>
+          <tbody>
+  
+          <tr *ngFor="let item of aList; let i = index;">
+            <td  class="text-center">{{ item.id }}</td>
+            <td  class="text-center">{{item.name}}</td>
+            <td  class="text-center">{{item.username}}</td>
+            <td  class="text-center">{{item.totalCou}}</td>
+            <td  class="text-center">{{item.usedCou}}</td>
+            
+            <td   class="sm-buttons text-center" nowrap="nowrap text-center">
+              <a (click)="doStatusDelete(item.coupId)" class="btn btn-xs text-light border-0 bg-danger" title="Delete">
+                <i class="mdi mdi-delete"></i>
+              </a>
+              <a (click)="updateSetting(item)" class="btn btn-xs btn-white border border-success"
+              title="Edit">
+              <i class="fa fa-edit"></i>
+            </a>
+            </td>
+            <!-- <td class="sm-buttons" nowrap="nowrap">
+              <div>
+                <a (click)="updateSetting(item)" class="btn btn-xs btn-white border border-success"
+                  title="Edit">
+                  <i class="fa fa-edit"></i>
+                </a>
+              </div>
+            </td> -->
+          </tr>
+          </tbody>
+         
+        </table>
+      </div>
+      <!-- end .table-responsive-->
+  
+      <!-- <div *ngIf="isEmpty" class=" card col-12 text-center text-capitalize text-white p-3">
+        No Data Available
+      </div> -->
+  
+  
+              </div>
+    </div>
+    <!-- end row -->
+  
+    <div class="modal fade modal-s1 modal-one clear-settlement" tabindex="-1" role="dialog"
+  aria-labelledby="myCenterModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-dark">
+        <!--<h4 class="modal-title text-light" id="myCenterModalLabel"><b>{{keyName}}</b></h4>-->
+        <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="frm" (ngSubmit)="submitForm()">
+          <div class="form-group">
+            <!-- <label>Max Stack</label> -->
+            <div class="input-group">
+              <textarea required formControlName="name" class="form-control"></textarea>
+            </div>
+            <!--<em class="show-error text-right m-0 p-0 text-danger"
+              *ngIf="frmValue.invalid && (frmValue.dirty || frmValue.touched)">Invalid Value!</em>-->
+            <!-- <p class="form-refer-text"> Value | Ex 10000 </p> -->
+          </div>
+
+          <div class="form-group">
+            <!-- <label>Max Stack</label> -->
+            <div class="input-group">
+              <textarea required formControlName="Cvalue" class="form-control"></textarea>
+            </div>
+            <!--<em class="show-error text-right m-0 p-0 text-danger"
+              *ngIf="frmValue.invalid && (frmValue.dirty || frmValue.touched)">Invalid Value!</em>-->
+            <!-- <p class="form-refer-text"> Value | Ex 10000 </p> -->
+          </div>
+          <div class="form-group">
+            <!-- <label>Max Stack</label> -->
+            <div class="input-group">
+              <textarea required formControlName="aCoup" class="form-control"></textarea>
+            </div>
+            <!--<em class="show-error text-right m-0 p-0 text-danger"
+              *ngIf="frmValue.invalid && (frmValue.dirty || frmValue.touched)">Invalid Value!</em>-->
+            <!-- <p class="form-refer-text"> Value | Ex 10000 </p> -->
+          </div>
+
+          <div class="form-group text-center">
+            <div class="button-list">
+              <button  type="submit" class="btn btn-success btn-md">Submit</button>
+              <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true"
+                id="close-settlement">Close</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+  
+  

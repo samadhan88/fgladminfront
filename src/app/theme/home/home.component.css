@@ -1,0 +1,124 @@
+.dashmenu {
+    flex-wrap: nowrap;
+    display: inline-flex;
+}
+
+.dashmenu span {
+    vertical-align: middle;
+}
+
+.dashmenu a {
+    font-size: 14px;
+    white-space: nowrap;
+    padding: 3px 15px 10px 15px;
+    vertical-align: middle;
+}
+
+.dashmain li:hover {
+    color: black;
+}
+
+.dashmain li {
+    height: 40px;
+    color: white;
+    width: auto;
+    margin-right: 10px;
+}
+
+.dashmain {
+    flex-wrap: nowrap;
+    overflow: scroll;
+    position: sticky;
+    right: 0;
+    left: 300px;
+    display: flex;
+}
+
+.dash-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.rate-row {
+    margin-left: 0px;
+}
+.bet-count{
+    display: none;
+}
+.sport-name{
+    padding: 5px 0px;
+    margin: 8px 0px 0px 0px;
+    background: rgb(192, 194, 192);
+    border-bottom: 2px solid rgb(89, 90, 89);
+    color: #000;
+}
+.evelist li:nth-child(odd){
+    background: rgb(231, 230, 230);
+}
+
+.date1{
+    font-size: 10px;
+}
+.eve1{
+    color: #000;
+    font-weight: 700;
+}
+.eve{
+    color: #000;
+    display: block;
+}
+.caution{
+    color: #000;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* .first-odd{
+  border-top-left-radius:15px;
+  border-bottom-left-radius:15px;
+
+ }
+ .last-odd{
+  border-top-right-radius:15px;
+  border-bottom-right-radius:15px;
+
+ } */
+
+
+@media (max-width: 767.98px) {
+   
+    .bet-count{
+        display: inline-block;
+        background: #059796;
+        width: 30px;
+        height: 20px;
+        color: black;
+        border-radius: 50%;
+        text-align: center;
+    }
+    
+    .rate-row {
+        margin-left: 10px;
+        display: none;
+    }
+    .dashmain {
+        flex-wrap: nowrap;
+        overflow: scroll;
+        position: relative;
+        right: 0;
+        left: 0;
+        display: flex;
+        padding: 2px;
+    }
+    .dashmenu a {
+        display: flex;
+        padding: 6px 15px 10px 15px;
+    }
+    .dashmenu span {
+        vertical-align: middle;
+        padding: 3px 0px;
+    }
+    .dash-div .bg-danger {
+        margin-top: 0px;
+    }
+}

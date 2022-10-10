@@ -1,0 +1,155 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+  <div class="row justify-content-between ">
+
+    <!--back & create-->
+    <div class="col-md-12 bg-danger py-1">
+      <h4 class="page-title">
+        <!--<a class="btn btn-xs btn-light waves-effect text-dark waves-light mr-1 px-1">
+          <i class="mdi mdi-arrow-left"></i> Back
+        </a>-->
+        {{title}}
+      </h4>
+    </div>
+    <!--back & create-->
+
+    <div class="col-xl-12 py-2 ctm-datables" >
+
+      <!-- searchbar -->
+      <div class="row bg-light py-1 mb-2 align-items-center mx-0 border-bottom border-danger">
+        <div class="col-xl-12">
+          <div class="row">
+            <div class="col-xl-7">
+              <form [formGroup]="frm" (ngSubmit)="submitForm()" >
+                <div class="form-row align-items-center">
+                  <div class="col-xl-3 col-4 mb-1">
+                    <select class="form-control" required formControlName="type">
+                      <option value="all">All</option>
+                      <option value="settlement">Settlement</option>
+                      <option value="chip-history">Chip History</option>
+                    </select>
+                  </div>
+                  <div class="col-xl-3 col-6 mb-1">
+                    <input type="date" min="{{min}}" max="{{max}}" required formControlName="start" class="form-control">
+                    <!--<em class="show-error" *ngIf="frmStart.invalid && (frmStart.dirty || frmStart.touched)">Select Date !</em>-->
+                  </div>
+                  <div class="col-xl-3 col-6 mb-1">
+                    <div class="input-group">
+                      <input type="date" min="{{min}}" max="{{max}}" required formControlName="end" class="form-control">
+                      <!--<em class="show-error" *ngIf="frmEnd.invalid && (frmEnd.dirty || frmEnd.touched)">Select Date !</em>-->
+                    </div>
+                  </div>
+                  <div class="col-xl-2 col-6 mb-1">
+                    <div class="input-group">
+                      <button [ngClass]="{'disabled': !frm.valid }" type="submit" class="btn btn-dark">Search</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="col-xl-5 text-right">
+              <div class="button-list">
+                <div class="dt-buttons btn-group">
+                  <!--<button type="button" (click)="submitForm('1week')" class="btn btn-secondary mr-1" title="1st Week">
+                    <span>1st WK</span>
+                  </button>
+                  <button type="button" (click)="submitForm('2week')" class="btn btn-secondary mr-1" title="2nd Week">
+                    <span>2nd WK</span>
+                  </button>
+                  <button type="button" (click)="submitForm('3week')" class="btn btn-secondary mr-1" title="3rd Week">
+                    <span>3rd WK</span>
+                  </button>
+                  <button type="button" (click)="submitForm('4week')" class="btn btn-secondary mr-1" title="4th Week">
+                    <span>4th WK</span>
+                  </button>-->
+                  <button type="button" class="btn btn-success" (click)="excelDownload()" data-toggle="tooltip" data-placement="top" title="Excel File Download">
+                    <span><i class="mdi mdi-file-excel"></i></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- searchbar -->
+    <div class="table-responsive">
+      <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+        <thead class="bg-danger">
+        <tr class="text-white">
+          <th>#</th>
+          <th>Description</th>
+          <th class="text-center">credit</th>
+          <th class="text-center">debit</th>
+          <th class="text-center">balance</th>
+          <th class="text-center">date & Time</th>
+          <th>Note</th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let item of aList; let i = index;">
+          <tr [ngClass]="{'line-through': item.status != 1}">
+            <td>{{ i + page.start }}</td>
+            <td>
+              <a *ngIf="item.eid" (click)="getMarketData(item.eid);">{{item.description}}</a>
+              <a *ngIf="!item.eid" class="font-weight-normal text-cursor-none">{{item.description}}</a>
+            </td>
+            <td class="text-center"><span *ngIf="item.amount >= 0" style="color: green"><strong>{{item.amount}}</strong></span><span *ngIf="item.amount < 0" >0.0</span></td>
+            <td class="text-center"><span *ngIf="item.amount < 0" style="color: red"><strong>{{item.amount}}</strong></span><span *ngIf="item.amount >= 0" >0.0</span></td>
+            <td class="text-center"><strong>{{item.balance}}</strong></td>
+            <td class="text-center">{{item.time}}</td>
+            <td>{{item.remark}}</td>
+          </tr>
+          <tr *ngIf="item.eid">
+            <td *ngIf="item.eid == selectedId && aList2 != null" colspan="7">
+              <div class="table-responsive pl-2 tbdown-scrolling">
+                <table class="table w-100 nowrap table-hover mb-0 border-dark border-bottom border-left border-right">
+                  <thead>
+                  <tr class="text-white bg-dark">
+                    <th>#</th>
+                    <th>Description</th>
+                    <th class="text-center">credit</th>
+                    <th class="text-center">debit</th>
+                    <th class="text-center">balance</th>
+                    <th class="text-center">date & Time</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <ng-container *ngFor="let item2 of aList2; let j = index;">
+                    <tr [ngClass]="{'line-through': item.status != 1}">
+                      <td>{{j+1}}</td>
+                      <td class="font-weight-normal">{{item2.description}}</td>
+                      <td class="text-center"><span *ngIf="item2.amount >= 0" style="color: green"><strong>{{item2.amount}}</strong></span><span *ngIf="item2.amount < 0" >0.0</span></td>
+                      <td class="text-center"><span *ngIf="item2.amount < 0" style="color: red"><strong>{{item2.amount}}</strong></span><span *ngIf="item2.amount >= 0" >0.0</span></td>
+                      <td class="text-center"><strong>{{item2.balance}}</strong></td>
+                      <td class="text-center">{{item2.time}}</td>
+                    </tr>
+                  </ng-container>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+
+        </tbody>
+        <tfoot *ngIf="total">
+        <tr class="bg-dark">
+          <td></td>
+          <td class="text-white font-weight-bold text-right">Total : </td>
+          <td class="text-white font-weight-bold">{{total == '0' ? '0.0' : total}}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        </tfoot>
+      </table>
+    </div>
+      <a *ngIf="lastMonth" routerLink="{{lastMonthUrl}}" target="_blank" class="pull-right text-uppercase font-weight-bold btn-xs">{{lastMonth}}</a>
+    </div>
+
+  </div>
+  <!-- end row -->
+</div>
+<!-- container -->

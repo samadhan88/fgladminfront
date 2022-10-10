@@ -1,0 +1,91 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+  <div class="row justify-content-between border-danger">
+
+    <!--back & create-->
+    <div class="col-12 py-1">
+      <h4 class="page-title text-center">
+        {{title}}
+      </h4>
+    </div>
+    <!--back & create-->
+
+    <div class="col-xl-12 ctm-form">
+      <div class="row justify-content-center">
+        <div class="col-xl-5">
+          <div class="ctm-form-div">
+            <form [formGroup]="frm" (ngSubmit)="submitForm()" >
+              <div class="form-group mb-3">
+                <!-- <label>Name</label> -->
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                      <span class="input-group-text">
+                          <i class="fas fa-user-tie"></i>
+                      </span>
+                  </div>
+                  <input type="text" required formControlName="name" class="form-control" placeholder="Name" aria-label="" aria-describedby="">
+                  <em class="show-error" *ngIf="frmName.invalid && (frmName.dirty || frmName.touched)">Name Invalid !</em>
+                </div>
+                <p class="form-refer-text"> Name | Ex xyz | min 3 | max 20</p>
+              </div>
+
+              <div class="form-group mb-3">
+                <!-- <label>Username</label> -->
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                      <span class="input-group-text">
+                          <i class="fas fa-user"></i>
+                      </span>
+                  </div>
+                  <input type="text" required formControlName="username" class="form-control" placeholder="Username" aria-label="" aria-describedby="">
+                  <em class="show-error" *ngIf="frmUsername.invalid && (frmUsername.dirty || frmUsername.touched)">Username Invalid !</em>
+                </div>
+                <p class="form-refer-text"> Username | Ex xyz | min 3 | max 20</p>
+              </div>
+
+              <div class="form-group mb-3">
+                <!-- <label>Password</label> -->
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                      <span class="input-group-text">
+                          <i class="fas fa-key"></i>
+                      </span>
+                  </div>
+                  <input type="password" required formControlName="password" class="form-control" placeholder="Password" aria-label="" aria-describedby="">
+                  <em class="show-error" *ngIf="frmPassword.invalid && (frmPassword.dirty || frmPassword.touched) && frmPassword?.errors?.required">Password Invalid !</em>
+                  <em class="show-error" *ngIf="frmPassword.invalid && (frmPassword.dirty || frmPassword.touched) && frmPassword?.errors?.passwordInvalid  && !frmPassword?.errors?.required">Password minimum 6 characters,1 letter, 1 digits </em>
+                  <em class="show-error" *ngIf="frmPassword.invalid && (frmPassword.dirty || frmPassword.touched) && !frmPassword?.errors?.maxlength && !frmPassword?.errors?.passwordInvalid  && !frmPassword?.errors?.required">Password minimum 6 characters </em>
+                </div>
+                <p class="form-refer-text"> Password | Ex xyz123ABC | min 6 | max 20</p>
+              </div>
+              <div class="form-group mb-3">
+                <!-- <label>Remark</label> -->
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                      <span class="input-group-text">
+                          <i class="fas fa-comment-alt"></i>
+                      </span>
+                  </div>
+                  <input type="text" maxlength="100" formControlName="remark" class="form-control" placeholder="Remark" aria-label="" aria-describedby="">
+                  <em class="show-error" *ngIf="frmRemark.invalid && (frmRemark.dirty || frmRemark.touched)">frmRemark Invalid !</em>
+                </div>
+                <p class="form-refer-text">Remark | Ex xyz</p>
+              </div>
+
+              <div class="form-group text-center">
+                <div class="button-list">
+                  <button class="btn rounded-pill  px-3 py-2 btn-md" [ngClass]="{'disabled': !frm.valid}">Submit</button>
+                  <a class="btn rounded-pill  px-3 py-2 btn-md text-light" (click)="onCancel()">Cancel</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+</div> <!-- container -->

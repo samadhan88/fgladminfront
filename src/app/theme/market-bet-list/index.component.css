@@ -1,0 +1,3 @@
+table#DataTables_client tbody td {
+    white-space: nowrap;
+}

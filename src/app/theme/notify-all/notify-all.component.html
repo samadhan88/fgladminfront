@@ -1,0 +1,215 @@
+<!-- Start Content-->
+<div class="container-fluid">
+
+    <div class="row justify-content-between">
+
+        <!--back & create-->
+        <div class="col-12 py-1">
+            <h4 class="page-title">
+                Client Request
+
+                <a class="btn-filter collapsed float-right d-none" data-toggle="collapse" href="#filter" aria-expanded="false" aria-controls="filter">
+                    <i class="mdi mdi-filter pr-0"></i>
+                </a>
+            </h4>
+        </div>
+        <!--back & create-->
+
+        <div class="col-xl-12 py-2 ctm-datables">
+
+            <!-- search bar -->
+            <div class="collapse" id="filter">
+                <div class="row py-1 mb-2 align-items-center mx-0 border-bottom border-danger">
+                    <div class="col-xl-12">
+                        <div class="row">
+                            <div class="col-xl-7">
+                                <form [formGroup]="frm" (ngSubmit)="submitForm()">
+                                    <div class="form-row align-items-center">
+                                       <!-- <div class="col-xl-3 col-6 mb-1">
+                                            <select class="form-control" required >
+                          <option value="">Select Type</option>
+                          <option value="1">All</option>
+                          <option value="2">Accepted</option>
+                          <option value="3">Rejected</option>
+                         
+                        </select>
+                                        </div>-->
+                                        <div class="col-xl-3 col-6 mb-1">
+                                            <input type="date" required formControlName="start" class="form-control">
+                                        </div>
+                                        <div class="col-xl-3 col-6 mb-1">
+                                            <div class="input-group">
+                                                <input type="date" required formControlName="end" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-2 col-6 mb-1">
+                                            <div class="input-group">
+                                                <button [ngClass]="{'disabled': !frm.valid }" type="submit" class="btn btn-dark">Search</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-xl-5 text-right px-0 mx-0">
+                                <div class="button-list">
+                                    <div class="dt-buttons btn-group">
+                                        <button type="button" (click)="filters('today')" class="btn btn-secondary mr-1" title="Today">
+                        <span>Today</span>
+                      </button>
+                                        <button type="button" (click)="filters('week')" class="btn btn-secondary mr-1" title="1 Week">
+                        <span>1 Week</span>
+                      </button>
+                                         <button type="button" (click)="filters('month')" class="btn btn-secondary mr-1" title="1 Month">
+                        <span>1 Month</span>
+                      </button> 
+                                        <!-- <button type="button" class="btn btn-success" (click)="excelDownload()" data-toggle="tooltip" data-placement="top" title="Excel File Download">
+                        <span>Export <i class="mdi mdi-file-excel"></i></span>
+                      </button> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- search bar -->
+            <div class="table-responsive">
+                <table  class="table w-100 nowrap table-hover">
+                    <thead class="bg-danger">
+                        <tr class="text-white">
+                            <th>#</th>
+                            <th>reqId</th>
+                            <th>UESR NAME</th>
+                            <th>dESCRIPTION</th>
+                            <th class="text-center">AMOUNT</th>
+                            <th class="text-center">ACCOUNT NAME</th>
+                            <th class="text-center">ACCOUNT NUMBER</th>
+                            <th class="text-center">IFSC CODE</th>
+                            <th>USER P/L</th>
+                            <th>AVAILABLE</th>
+                            <th>MY WALLET</th>
+                            <th>REQUEST METHOD</th>
+                            <th>BANK NAME</th>
+                            <th>BRANCH NAME</th>
+                            <th>SENDER NAME</th>
+                            <th>UTR NUMBER</th>
+                            <th>REMARK</th>
+                            <th>DATE & TIME</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let item of dataList; let i = index;" [ngClass]="item.bgcolor">
+                            <td>#</td>
+                            <td>{{item?.id}}</td>
+                            <td>{{item?.name}}</td>
+                            <td>{{item?.description}}</td>
+                            <td class="text-center">{{item?.amount}}</td>
+                            <td class="text-center">{{item?.AccountName}}</td>
+                            <td class="text-center">{{item?.AccNo}}</td>
+                            <td class="text-center">{{item?.Ifsc}}</td>
+                            <td>{{item?.pl}}</td>
+                            <td>{{item?.available}}</td>
+                            <td>{{item?.balance}}</td>
+                            <td>{{item?.reqMethod}}</td>
+                            <td>{{item?.bankName}}</td>
+                            <td>{{item?.brnName}}</td>
+                            <td>{{item?.sendName}}</td>
+                            <td>{{item?.utrNo}}</td>
+                            <td>{{item?.remark}}</td>
+                            <td>{{item?.date}}</td>
+                            <td>  
+                                  <button type="button" class="btn btn-success m-1" (click)="getUserId(item.uid,item.id,item.reqMethod,item.amount)">Accept</button> 
+                                <!-- <button type="button" class="btn bg-danger m-1" routerLink="/users/action/deposit/{{item.id}}" >rejected</button>   -->
+                                <!-- Button trigger modal -->
+                                <!--<button type="button" class="btn btn-success m-1" (click)="getUserId(item.uid,item.id,item.reqMethod,item.amount)" data-toggle="modal" data-target="#exampleModalCenter1">
+                                    Accept
+                                  </button>-->
+                                  
+                              
+                                  
+                                  <div class="modal fade" id="exampleModalCenter1" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered" role="document">
+                                      <div class="modal-content">
+                                        <div class="modal-header">
+                                          <h5 class="modal-title" id="exampleModalLongTitle">Are you sure you want to Accept ?</h5>
+                                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                          </button>
+                                        </div>
+                                       
+                                        <div class="modal-footer justify-content-center">
+                                            <button type="button" class="btn btn-success" (click)="doAccpet(1,item.id)">Yes</button>
+                                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                        
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+
+
+
+<button *ngIf="item?.reqMethod != 'registration'" (click)="getUId(item.uid,item.id,item.reqMethod,item.amount)"  type="button" class="btn bg-danger m-1"  data-toggle="modal" data-target="#exampleModalCenter">
+    rejected
+  </button>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Are you shure you want to Reject ?</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+         
+            <div class="d-flex justify-content-center">
+                <input class="w-100 py-2 px-1" type="text" placeholder="Please enter the Remark" name="username"  autocomplete="off" #username>
+
+            </div>
+        </div>
+        <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-success" (click)="doReject(0, item.id,username.value)" >Yes</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        
+        </div>
+      </div>
+    </div>
+  </div> 
+                             </td>
+                        </tr>
+
+                        <!--<tr *ngFor="let item of dataList; let i = index;" [ngClass]="item.bgcolor">
+                            <td>#</td>
+                            <td>{{item?.username}}</td>
+                            <td>{{item?.description}}</td>
+                            <td class="text-center">{{item?.amount}}</td>
+                            <td class="text-center">{{item?.account_name}}</td>
+                            <td class="text-center">{{item?.account_number}}</td>
+                            <td class="text-center">{{item?.ifsc_code}}</td>
+                            <td>{{item?.pl_balance}}</td>
+                            <td>{{item?.available}}</td>
+                            <td>{{item?.balance}}</td>
+                            <td>{{item?.isRequestType}}</td>
+                            <td>{{item?.bank_name}}</td>
+                            <td>{{item?.branch_name}}</td>
+                            <td>{{item?.sender_name}}</td>
+                            <td>{{item?.utr_number}}</td>
+                            <td>{{item?.remark}}</td>
+                            <td>{{item?.created_on}}</td>
+                            <td>   <button type="button" class="btn btn-success m-1" routerLink="/users/action/deposit/{{item.id}}">Accept</button>
+                                <button type="button" class="btn bg-danger m-1" routerLink="/users/action/deposit/{{item.id}}" >rejected</button>   
+                             </td>
+                        </tr>-->
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- end row -->
+</div>
+<!-- container -->

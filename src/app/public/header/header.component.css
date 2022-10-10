@@ -1,0 +1,28 @@
+.notify-icons {
+    margin-top: 16px;
+    font-size: 25px;
+}
+.sup{
+    vertical-align: super;
+    font-size: 10px;
+    background: red;
+    color: white;
+    margin-left: -10px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    font-weight: 1000;
+}
+.mdi-bell, .mdi-bank, .mdi-autorenew, .mdi-menu{
+    color: #fff;
+}
+@media (max-width: 767.98px) {
+    .notify-icons {
+        margin-top: 10px;
+        font-size: 24px;
+    } 
+}
+@media (max-width: 538px){
+    .img-fluid{
+display: none;
+    }
+}

@@ -1,0 +1,121 @@
+
+<!-- Start Content-->
+<div class="container-fluid">
+
+  <div class="row justify-content-between">
+
+    <!--back & create-->
+    <div class="col-12 py-1">
+      <h4 class="page-title">
+        {{title}}
+
+        <a class="btn-filter collapsed float-right d-none" data-toggle="collapse" href="#filter"
+             aria-expanded="false" aria-controls="filter">
+          <i class="mdi mdi-filter pr-0"></i>
+        </a>
+      </h4>
+    </div>
+    <!--back & create-->
+
+    <div class="col-xl-12 py-2 ctm-datables" >
+
+      <!-- search bar -->
+      <div class="collapse" id="filter">
+        <div class="row py-1 mb-2 align-items-center mx-0 border-bottom border-danger">
+          <div class="col-xl-12">
+            <div class="row">
+              <div class="col-xl-7">
+                <form [formGroup]="frm" (ngSubmit)="submitForm()" >
+                  <div class="form-row align-items-center">
+                    <div class="col-xl-3 col-6 mb-1">
+                      <select class="form-control" required formControlName="type">
+                        <option value="">Select Type</option>
+                        <option value="1">Current Bet</option>
+                        <option value="2">Bet History</option>
+                        <option value="3">Teenpatti Current Bet</option>
+                        <option value="4">Teenpatti Bet History</option>
+                        <option value="5">Casino Current Bet</option>
+                        <option value="6">Casino Bet History</option>
+                        <option value="7">Deleted Bet History</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-3 col-6 mb-1">
+                      <input type="date" required formControlName="start" class="form-control">
+                    </div>
+                    <div class="col-xl-3 col-6 mb-1">
+                      <div class="input-group">
+                        <input type="date" required formControlName="end" class="form-control">
+                      </div>
+                    </div>
+                    <div class="col-xl-2 col-6 mb-1">
+                      <div class="input-group">
+                        <button [ngClass]="{'disabled': !frm.valid }" type="submit" class="btn btn-dark">Search</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="col-xl-5 text-right px-0 mx-0">
+                <div class="button-list">
+                  <div class="dt-buttons btn-group">
+                    <button type="button" (click)="filters('today')" class="btn btn-secondary mr-1" title="Today">
+                      <span>Today</span>
+                    </button>
+                    <button type="button" (click)="filters('week')" class="btn btn-secondary mr-1" title="1 Week">
+                      <span>1 Week</span>
+                    </button>
+                    <!-- <button type="button" (click)="filters('month')" class="btn btn-secondary mr-1" title="1 Month">
+                      <span>1 Month</span>
+                    </button> -->
+                    <button type="button" class="btn btn-success" (click)="excelDownload()" data-toggle="tooltip" data-placement="top" title="Excel File Download">
+                      <span>Export <i class="mdi mdi-file-excel"></i></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- search bar -->
+      <div class="table-responsive">
+      <table id="{{dataTableId}}" class="table w-100 nowrap table-hover">
+        <thead class="bg-danger">
+        <tr class="text-white">
+          <!--<th>Bet ID</th>-->
+          <th>Description</th>
+          <th class="text-center">Client</th>
+          <th class="text-center">Price</th>
+          <th class="text-center">Rate</th>
+          <th class="text-center">Stake</th>
+          <th>Type</th>
+          <th>Winning</th>
+          <th>Result</th>
+          <th>IP</th>
+          <th>Master</th>
+          <th>Time</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let item of aList; let i = index;" [ngClass]="item.bgcolor">
+          <!--<td>{{item?.oid}}</td>-->
+          <td>{{item.description}}</td>
+          <td class="text-center">{{item.client}}</td>
+          <td class="text-center">{{item.price}}</td>
+          <td class="text-center">{{item.rate}}</td>
+          <td class="text-center">{{item.stake}}</td>
+          <td>{{item.type}}</td>
+          <td>{{item.pl}}</td>
+          <td>{{item.result}}</td>
+          <td>{{item.ip}}</td>
+          <td>{{item.master}}</td>
+          <td>{{item.time}}</td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <!-- end row -->
+</div> <!-- container -->
