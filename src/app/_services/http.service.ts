@@ -59,7 +59,7 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 1; 
+      operatorId = 10001; 
 
     //  operatorId = 10005;                // Fancyfair
     //  operatorId = 10001;            // Bajisports
@@ -283,7 +283,7 @@ themeDefaultSetting(theme) {
           uploadsUrl: '',
           operatorId: '10001',
           system_key: 'fglliveW0VyetUdNu',
-          logo: 'assets/img/Fortune Games Live_1.png',
+          logo: 'assets/img/fgl.png',
           logo_small: 'assets/img/fglfavi.png',
           favIcon: 'assets/img/fglfavi.png',
           theme_id: '1',
