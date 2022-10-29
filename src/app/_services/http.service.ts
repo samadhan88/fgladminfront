@@ -59,20 +59,14 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10001; 
+      operatorId = 10004; 
 
-    //  operatorId = 10005;                // Fancyfair
-    //  operatorId = 10001;            // Bajisports
-    //  operatorId = 10002;            // akbets
-    //  operatorId = 10003;            // Lioexchange
-    //  operatorId = 10005;            // Ramasexch
-    //  operatorId = 10006;            // 10Exch
-    //  operatorId = 10007;            // goldy247
-    //  operatorId = 10008;            // happy247
-    //  operatorId = 10009;            // faster247 
-    //  operatorId = 10010;            // sigma247
-    //  operatorId = 10011;            // sultan247 
-    //  operatorId = 10012;            // Baggabook 
+  
+    //  operatorId = 10001;            // fgl default-theme
+    //  operatorId = 10002;            // j9exch theme-01
+    //  operatorId = 10003;            // happyexch theme-02
+    //  operatorId = 10004;            // leo99exch theme-03
+
   
 
   /* Live URL */
@@ -250,32 +244,14 @@ themeDefaultSetting(theme) {
           operatorId: '1',
           //logo: 'assets/images/FancyFair.png',
           //favIcon: 'assets/images/fav-icon.ico',
-          logo: 'assets/img/AK9 Logo_1.png',
+          logo: 'assets/img/AK9Logo_1.png',
           //  logo: 'assets/img/akbets.png',
            logo_small: 'assets/img/akbets-icon.ico',
            favIcon: 'assets/img/akbets-icon.ico',
         };
         break;
 
-      // case 10001:
-      //   return {
-      //     assetsUrl: 'assets/images/',
-      //     uploadsUrl: '',
-      //     operatorId: '10001',
-      //     system_key: 'Ke455pK89G',
-      //     logo: 'assets/img/bajisports.png',
-      //     logo_small: 'assets/img/baji-sports-ico.ico',
-      //     favIcon: 'assets/img/baji-sports-ico.ico',
-      //     theme_id: '1',
-      //     systemname: 'Welcome Admin',
-      //     isActiveSYS: -1,
-      //     systemInActiveMsg: '',
-      //     primaryColor: '#3d8367',
-      //     themeClass: 'operator-id-1',
-      //     apkdownloadLink: '/download/baji-sports.apk',
-      //     downloadTag: 'baji-sports'
-      //   };
-      //   break;
+      
 
         case 10001:
         return {
@@ -296,219 +272,69 @@ themeDefaultSetting(theme) {
           downloadTag: 'Fortune-Games-Live'
         };
         break;
-      case 10006:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10006',
-          system_key: 'gAntjTkQxW',
-          logo: 'assets/images/10exch1-logo.png',
-          logo_small: 'assets/images/teexch.ico',
-          favIcon: 'assets/images/teexch.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#fd5f26',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/baji-sports.apk',
-          downloadTag: 'baji-sports'
-        };
-        break;
 
-      case 10002:
-        return {
 
-          systemname: 'akbets',
-          operatorId: '10002',
-          logo: 'assets/img/akbets.png',
-       
-          logo_small: 'assets/img/akbets-icon.ico',
-          favIcon: 'assets/img/akbets-icon.ico',
-        };
-        break;
-
-      case 10003:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10003',
-          system_key: 'Optimusprime@123',
-          logo: 'assets/img/Liologo.png',
-          logo_small: 'assets/img/lio.ico',
-          favIcon: 'assets/img/lio.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#2886c9',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/Lioexchange.apk',
-          downloadTag: 'Lioexchange'
-        };
-        break;
-
-      case 10004:
-        return {
-          assetsUrl: 'assets/images/',
-          uploadsUrl: '',
-          operatorId: '10004',
-          system_key: 'Pf15lj887M',
-          logo: 'assets/images/win-logo.gif',
-          logo_small: 'assets/images/winplay-icon.ico',
-          favIcon: 'assets/images/winplay-icon.ico',
-          theme_id: '1',
-          systemname: 'Welcome Admin',
-          isActiveSYS: -1,
-          systemInActiveMsg: '',
-          primaryColor: '#c9151b',
-          themeClass: 'operator-id-1',
-          apkdownloadLink: '/download/Winplay.pro.apk',
-          downloadTag: 'Winlay.pro'
-        };
-        break;
-
-        case 10005:
+        case 10002:
           return {
             assetsUrl: 'assets/images/',
             uploadsUrl: '',
-            operatorId: '10005',
-            system_key: 'ramsexchcfds1008@123',
-            logo: 'assets/images/ramas-logo.png',
-            logo_small: 'assets/images/ram-icon.ico',
-            favIcon: 'assets/images/ram-icon.ico',
+            operatorId: '10002',
+            system_key: 'ZFgwkKEnx5',
+            logo: 'assets/img/new/J9Exch.png',
+            logo_small: 'assets/img/new/j9exch.ico',
+            favIcon: 'assets/img/new/j9exch.ico',
             theme_id: '1',
             systemname: 'Welcome Admin',
             isActiveSYS: -1,
             systemInActiveMsg: '',
-            primaryColor: '#ec6469',
+            primaryColor: '#3d8367',
             themeClass: 'operator-id-1',
-            apkdownloadLink: '/download/Ramasexch.apk',
-            downloadTag: 'Ramasexch'
+            apkdownloadLink: '/download/Fortune-Games-Live.apk',
+            downloadTag: 'J9Exch'
           };
           break;
 
 
-          case 10007:
+          case 10003:
+          return {
+            assetsUrl: 'assets/images/',
+            uploadsUrl: '',
+            operatorId: '10003',
+            system_key: 'CfF5UTLc6t',
+            logo: 'assets/img/new/happy.png',
+            logo_small: 'assets/img/new/happy.ico',
+            favIcon: 'assets/img/new/happy.ico',
+            theme_id: '1',
+            systemname: 'Welcome Admin',
+            isActiveSYS: -1,
+            systemInActiveMsg: '',
+            primaryColor: '#3d8367',
+            themeClass: 'operator-id-1',
+            apkdownloadLink: '/download/Fortune-Games-Live.apk',
+            downloadTag: 'happyexch'
+          };
+          break;
+      
+          case 10004:
             return {
               assetsUrl: 'assets/images/',
               uploadsUrl: '',
-              operatorId: '10007',
-              system_key: 'GI0;Cyhj?wS=igLJ',
-              logo: 'assets/images/newlogos/goldy247/goldy247-Logo.png',
-              logo_small: 'assets/images/newlogos/goldy247/GOLDYFAV.ico',
-              favIcon: 'assets/images/newlogos/goldy247/GOLDYFAV.ico',
+              operatorId: '10004',
+              system_key: 'FD0SxX72jn',
+              logo: 'assets/img/new/leo99exch.png',
+              logo_small: 'assets/img/new/leo.ico',
+              favIcon: 'assets/img/new/leo.ico',
               theme_id: '1',
               systemname: 'Welcome Admin',
               isActiveSYS: -1,
               systemInActiveMsg: '',
-              primaryColor: '#fd5f26',
+              primaryColor: '#3d8367',
               themeClass: 'operator-id-1',
-              apkdownloadLink: '/download/goldy247.apk',
-              downloadTag: 'goldy247'
+              apkdownloadLink: '/download/Fortune-Games-Live.apk',
+              downloadTag: 'leo99exch'
             };
             break;
-
-            case 10008:
-              return {
-                assetsUrl: 'assets/images/',
-                uploadsUrl: '',
-                operatorId: '10008',
-                system_key: '%vbCJ!uaAc^flt&i',
-                logo: 'assets/images/newlogos/Happy247/happi247-logo.png',
-                logo_small: 'assets/images/newlogos/Happy247/Happyfav.jpg',
-                favIcon: 'assets/images/newlogos/Happy247/Happyfav.jpg',
-                theme_id: '1',
-                systemname: 'Welcome Admin',
-                isActiveSYS: -1,
-                systemInActiveMsg: '',
-                primaryColor: '#fd5f26',
-                themeClass: 'operator-id-1',
-                apkdownloadLink: '/download/Happy247.apk',
-                downloadTag: 'Happy247'
-              };
-              break;
-
-            case 10009:
-              return {
-                assetsUrl: 'assets/images/',
-                uploadsUrl: '',
-                operatorId: '10009',
-                system_key: 'r8[Yt,_8*2#kM}W3',
-                logo: 'assets/images/newlogos/Faster247/faster247-Logo.png',
-                logo_small: 'assets/images/newlogos/Faster247/Faster247Fav.ico',
-                favIcon: 'assets/images/newlogos/Faster247/Faster247Fav.ico',
-                theme_id: '1',
-                systemname: 'Welcome Admin',
-                isActiveSYS: -1,
-                systemInActiveMsg: '',
-                primaryColor: '#fd5f26',
-                themeClass: 'operator-id-1',
-                apkdownloadLink: '/download/Faster247.apk',
-                downloadTag: 'Faster247'
-              };
-              break;
-
-              case 10010:
-                return {
-                  assetsUrl: 'assets/images/',
-                  uploadsUrl: '',
-                  operatorId: '10010',
-                  system_key: 'Q%mJ1RsIld~b9vi',
-                  logo: 'assets/images/newlogos/Sigma247/Sigmalogo.png',
-                  logo_small: 'assets/images/newlogos/Sigma247/sigmafav.ico',
-                  favIcon: 'assets/images/newlogos/Sigma247/sigmafav.ico',
-                  theme_id: '1',
-                  systemname: 'Welcome Admin',
-                  isActiveSYS: -1,
-                  systemInActiveMsg: '',
-                  primaryColor: '#fd5f26',
-                  themeClass: 'operator-id-1',
-                  apkdownloadLink: '/download/Sigma247.apk',
-                  downloadTag: 'Sigma247'
-                };
-                break;
-
-      
-                case 10011:
-                  return {
-                    assetsUrl: 'assets/images/',
-                    uploadsUrl: '',
-                    operatorId: '10011',
-                    system_key: 'Q%mJ1RsIl)d~b9vi',
-                    logo: 'assets/images/newlogos/Sultan247/SultanLogo.png',
-                    logo_small: 'assets/images/newlogos/Sultan247/SultanLogo.png',
-                    favIcon: 'assets/images/newlogos/Sultan247/SultanFAV.ico',
-                    theme_id: '1',
-                    systemname: 'Welcome Admin',
-                    isActiveSYS: -1,
-                    systemInActiveMsg: '',
-                    primaryColor: '#fd5f26',
-                    themeClass: 'operator-id-1',
-                    apkdownloadLink: '/download/Sultan247.apk',
-                    downloadTag: 'Sultan247'
-                  };
-                  break;
-
-                case 10012:
-                  return {
-                    assetsUrl: 'assets/images/',
-                    uploadsUrl: '',
-                    operatorId: '10012',
-                    system_key: 'TUg9-ZeBSZ#U',
-                    logo: 'assets/images/newlogos/baggabook/bagga.png',
-                    logo_small: 'assets/images/newlogos/baggabook/baggabook logo.ico',
-                    favIcon: 'assets/images/newlogos/baggabook/baggabook logo.ico',
-                    theme_id: '1',
-                    systemname: 'Welcome Admin',
-                    isActiveSYS: -1,
-                    systemInActiveMsg: '',
-                    primaryColor: '#fd5f26',
-                    themeClass: 'operator-id-1',
-                    apkdownloadLink: '/download/baggabook.apk',
-                    downloadTag: 'baggabook'
-                  };
-                  break;
+        
 
                  
     }
