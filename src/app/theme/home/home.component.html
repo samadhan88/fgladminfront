@@ -326,7 +326,7 @@
 
 
   
-        <div class="collapse" id="{{item.slug}}">
+        <div class="collapse" *ngIf="isActiveTabs === item.slug " id="{{item.slug}}">
             <ul class="list-unstyled evelist">
                 <li *ngFor="let event of eventList">
                     <div class="py-0">
