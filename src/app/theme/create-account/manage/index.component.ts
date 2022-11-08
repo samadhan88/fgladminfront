@@ -307,7 +307,7 @@ export class ManageComponent implements OnInit, AfterViewInit, OnDestroy {
         showCancelButton: true,
         confirmButtonColor: 'green',
         cancelButtonColor: 'red',
-        confirmButtonText: 'Confirmm'
+        confirmButtonText: 'confirm'
     }).then((result) => {
         if (result.value) {
           console.log('Inside doStatusUpdate of create component:' + JSON.stringify(item));
@@ -325,7 +325,7 @@ updateDepositStatus(item) {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
   }).then((result) => {
       if (result.value) {
         console.log('Inside doStatusUpdate of create component:' + JSON.stringify(item));
@@ -343,7 +343,7 @@ updateWithdrawStatus(item) {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
   }).then((result) => {
       if (result.value) {
         console.log('Inside doStatusUpdate of create component:' + JSON.stringify(item));
@@ -369,7 +369,7 @@ onSuccessStatusUpdate(res) {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         // tslint:disable-next-line:triple-equals

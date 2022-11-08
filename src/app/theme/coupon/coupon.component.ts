@@ -170,7 +170,7 @@ export class CouponComponent extends BaseComponent implements OnInit {
         showCancelButton: true,
         confirmButtonColor: 'green',
         cancelButtonColor: 'red',
-        confirmButtonText: 'Confirmm'
+        confirmButtonText: 'confirm'
     }).then((result) => {
         if (result.value) {
                const data={couponid:uid}

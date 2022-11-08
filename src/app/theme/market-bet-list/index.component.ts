@@ -219,7 +219,7 @@ export class MarketBetListComponent implements OnInit, AfterViewInit, OnDestroy 
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 const data = {betIds: this.betIdsArr, password: result.value};

@@ -593,7 +593,7 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 this.service.doBetAllowed(eid).subscribe((res) => this.onSuccessBetAllowed(res));
@@ -609,7 +609,7 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 this.service.doBetAllowedMarket(mid, type).subscribe((res) => this.onSuccessBetAllowed(res));
@@ -636,7 +636,7 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 this.service.doBetDelete(betId).subscribe((res) => this.onSuccessBetDelete(res));

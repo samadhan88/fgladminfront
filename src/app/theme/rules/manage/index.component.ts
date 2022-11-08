@@ -100,7 +100,7 @@ export class ManageComponent implements OnInit, AfterViewInit {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         // tslint:disable-next-line:triple-equals

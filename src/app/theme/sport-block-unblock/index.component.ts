@@ -74,7 +74,7 @@ export class SportBlockUnblockComponent extends BaseComponent implements OnInit,
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 this.service.doSportBlockByUser(this.uid, sid).subscribe((res) => this.onSuccessSportBlock(res));

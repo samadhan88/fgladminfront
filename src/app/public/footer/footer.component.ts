@@ -33,7 +33,7 @@ export class FooterComponent implements OnInit, AfterViewInit {
         text: 'You want to block Cricket!',
         type: 'warning',
         showCancelButton: true,
-        confirmButtonText: 'Confirmm',
+        confirmButtonText: 'confirm',
         cancelButtonText: 'No, cancel!',
         confirmButtonClass: 'btn btn-success mt-2',
         cancelButtonClass: 'btn btn-danger ml-2 mt-2',

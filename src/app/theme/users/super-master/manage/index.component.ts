@@ -260,7 +260,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         if ( typ === 1 ) {
@@ -280,7 +280,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         this.service2.doDelete(uid).subscribe((res) => this.onSuccessStatusUpdate(res));

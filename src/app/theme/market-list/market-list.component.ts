@@ -124,7 +124,7 @@ console.log('Inside market-list component res is:' + JSON.stringify(items));
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         if ( typ === 1 ) {
@@ -144,7 +144,7 @@ console.log('Inside market-list component res is:' + JSON.stringify(items));
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         this.service2.doDelete(uid).subscribe((res) => this.onSuccessStatusUpdate(res));

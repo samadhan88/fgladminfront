@@ -170,7 +170,7 @@ export class ReferenceComponent implements OnInit, AfterViewInit, OnDestroy {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         if ( typ === 1 ) {

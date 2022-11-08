@@ -237,7 +237,7 @@ export class ManageComponent extends  BaseComponent implements OnInit, AfterView
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         if ( typ === 1 ) {

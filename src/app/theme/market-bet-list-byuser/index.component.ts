@@ -211,7 +211,7 @@ export class MarketBetListByUserComponent implements OnInit, AfterViewInit, OnDe
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         this.service.doBetDelete(betId).subscribe((res) => this.onSuccessBetDelete(res));

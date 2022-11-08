@@ -150,7 +150,7 @@ export class SystemBoardComponent implements OnInit {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
        // console.log('Inside Event block value of result:' + JSON.stringify(result));
       if (result.value) {

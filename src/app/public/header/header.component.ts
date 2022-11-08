@@ -122,7 +122,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 this.auth.doLogout().subscribe((res) => this.onSuccessLogout(res));
@@ -162,7 +162,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 if (typ === 1) {
@@ -182,7 +182,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
             showCancelButton: true,
             confirmButtonColor: 'green',
             cancelButtonColor: 'red',
-            confirmButtonText: 'Confirmm'
+            confirmButtonText: 'confirm'
         }).then((result) => {
             if (result.value) {
                 this.service3.doDelete(uid).subscribe((res) => this.onSuccessStatusUpdate(res));

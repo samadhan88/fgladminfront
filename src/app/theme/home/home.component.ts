@@ -242,7 +242,7 @@ async getCricketDataList(type) {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
         console.log('Inside Event block value of result');
       if (result.value) {
@@ -269,7 +269,7 @@ async getCricketDataList(type) {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         this.service.doSportBlock(eid).subscribe((res) => this.onSuccessSportBlock(res));
@@ -291,7 +291,7 @@ async getCricketDataList(type) {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         if (typ === 1) {
@@ -311,7 +311,7 @@ async getCricketDataList(type) {
       showCancelButton: true,
       confirmButtonColor: 'green',
       cancelButtonColor: 'red',
-      confirmButtonText: 'Confirmm'
+      confirmButtonText: 'confirm'
     }).then((result) => {
       if (result.value) {
         this.service2.doDelete(uid).subscribe((res) => this.onSuccessStatusUpdate(res));
