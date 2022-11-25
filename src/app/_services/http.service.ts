@@ -59,13 +59,14 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10001; 
+      operatorId = 10005; 
 
   
     //  operatorId = 10001;            // fgl default-theme
     //  operatorId = 10002;            // j9exch theme-01
     //  operatorId = 10003;            // happyexch theme-02
     //  operatorId = 10004;            // leo99exch theme-03
+    //  operatorId = 10005;            // casino king theme-05
 
   
 
@@ -334,6 +335,26 @@ themeDefaultSetting(theme) {
               downloadTag: 'leo99exch'
             };
             break;
+
+            case 10005:
+              return {
+                assetsUrl: 'assets/images/',
+                uploadsUrl: '',
+                operatorId: '10005',
+                system_key: 'Z0DE7jcgPw',
+                logo: 'assets/img/new/cklogo.png',
+                logo_small: 'assets/img/new/ckicon.ico',
+                favIcon: 'assets/img/new/ckicon.ico',
+                theme_id: '1',
+                systemname: 'Welcome Admin',
+                isActiveSYS: -1,
+                systemInActiveMsg: '',
+                primaryColor: '#3d8367',
+                themeClass: 'operator-id-1',
+                apkdownloadLink: '/download/Fortune-Games-Live.apk',
+                downloadTag: 'casino king'
+              };
+              break;
         
 
                  
