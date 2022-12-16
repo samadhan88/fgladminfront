@@ -59,13 +59,13 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10005; 
+      operatorId = 10004; 
 
   
     //  operatorId = 10001;            // fgl default-theme
     //  operatorId = 10002;            // j9exch theme-01
     //  operatorId = 10003;            // happyexch theme-02
-    //  operatorId = 10004;            // leo99exch theme-03
+    //  operatorId = 10004;            // leo99exch theme-05
     //  operatorId = 10005;            // casino king theme-05
 
   
