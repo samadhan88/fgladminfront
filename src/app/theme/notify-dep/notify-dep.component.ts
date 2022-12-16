@@ -154,7 +154,7 @@ export class NotifyDepComponent extends BaseComponent implements OnInit {
 
   viewImage(url){
     console.log('Inside viewImage method url:' + url);
-    this.imageSrc = 'https://api.fancyfair247.com/uploads/'+url +'';
+    this.imageSrc = 'https://matflybucket.s3.ap-southeast-1.amazonaws.com/production/fgl/client/public/uploads/'+url +'';
     //this.imageSrc = 'https://api.fancyfair247.com/uploads/UTR_1653737893.png';  
    /*this.imageAlt = 'iPhone'
     this.indicaters.nativeElement.innerHTML = '';
