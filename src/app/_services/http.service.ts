@@ -59,7 +59,7 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10001; 
+      operatorId = 10006; 
 
   
     //  operatorId = 10001;            // fgl default-theme
@@ -67,6 +67,7 @@ export class HttpService {
     //  operatorId = 10003;            // happyexch theme-02
     //  operatorId = 10004;            // leo99exch theme-05
     //  operatorId = 10005;            // casino king theme-05
+     //  operatorId = 10006;            // betking default-theme
 
   
 
@@ -355,6 +356,26 @@ themeDefaultSetting(theme) {
                 downloadTag: 'casino king'
               };
               break;
+
+              case 10006:
+                return {
+                  assetsUrl: 'assets/images/',
+                  uploadsUrl: '',
+                  operatorId: '10006',
+                  system_key: 'Wb1Uvrd6C6',
+                  logo: 'assets/img/BetKing-logoWBG.png',
+                  logo_small: 'assets/img/Betking.ico',
+                  favIcon: 'assets/img/Betking.ico',
+                  theme_id: '1',
+                  systemname: 'Welcome Admin',
+                  isActiveSYS: -1,
+                  systemInActiveMsg: '',
+                  primaryColor: '#3d8367',
+                  themeClass: 'operator-id-1',
+                  apkdownloadLink: '/download/Fortune-Games-Live.apk',
+                  downloadTag: 'Fortune-Games-Live'
+                };
+                break;
         
 
                  
