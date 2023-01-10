@@ -59,7 +59,7 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10006; 
+      operatorId = 10008; 
 
   
     //  operatorId = 10001;            // fgl default-theme
@@ -68,6 +68,8 @@ export class HttpService {
     //  operatorId = 10004;            // leo99exch theme-05
     //  operatorId = 10005;            // casino king theme-05
      //  operatorId = 10006;            // betking default-theme
+     //  operatorId = 10007;            // winplay theme-03
+     //  operatorId = 10008;            // Kricbet- theme-02
 
   
 
@@ -377,6 +379,46 @@ themeDefaultSetting(theme) {
                 };
                 break;
         
+                case 10007:
+              return {
+                assetsUrl: 'assets/images/',
+                uploadsUrl: '',
+                operatorId: '10007',
+                system_key: 'hgAf57aZbPXX6Va',
+                logo: 'assets/img/new/win-logo.gif',
+                logo_small: 'assets/img/new/winplay-icon.ico',
+                favIcon: 'assets/img/new/winplay-icon.ico',
+                theme_id: '1',
+                systemname: 'Welcome Admin',
+                isActiveSYS: -1,
+                systemInActiveMsg: '',
+                primaryColor: '#3d8367',
+                themeClass: 'operator-id-1',
+                apkdownloadLink: '/download/Fortune-Games-Live.apk',
+                downloadTag: 'Winplay'
+              };
+              break;
+
+              case 10008:
+              return {
+                assetsUrl: 'assets/images/',
+                uploadsUrl: '',
+                operatorId: '10008',
+                system_key: 'kTm5z9xxPZ4pGTS',
+                logo: 'assets/img/new/Kricbet-logo.png',
+                logo_small: 'assets/img/new/Kricbet-ico.ico',
+                favIcon: 'assets/img/new/Kricbet-ico.ico',
+                theme_id: '1',
+                systemname: 'Welcome Admin',
+                isActiveSYS: -1,
+                systemInActiveMsg: '',
+                primaryColor: '#3d8367',
+                themeClass: 'operator-id-1',
+                apkdownloadLink: '/download/Fortune-Games-Live.apk',
+                downloadTag: 'Kricbet'
+              };
+              break;
+
 
                  
     }
