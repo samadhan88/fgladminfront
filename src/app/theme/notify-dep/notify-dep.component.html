@@ -116,7 +116,7 @@
                             <th>BRANCH NAME</th>
                             <th>SENDER NAME</th>
                             <th>Transcation Id</th>
-                            <th *ngIf="systemId == 10008" >Wallet NUMBER</th>
+                            <th *ngIf="systemId == '10008' " >Wallet NUMBER</th>
                             <th>REMARK</th>
                             <th>DATE & TIME</th>
                             <th>ACTION</th>
@@ -140,8 +140,8 @@
                             <td>{{item?.brnName}}</td>
                             <td>{{item?.sendName}}</td>
                             <td class="text-center" *ngIf="item?.isUtr == 1">{{item?.utrNo}}</td>
-                            <td class="text-center" *ngIf="item?.isUtr == 1 && systemId == 10008">{{item?.walletNum}}</td>
-                            <td class="text-center" *ngIf="item?.isUtr == 0 && systemId != 10008" ><button type="button" class="btn btn-success m-1" (click)="viewImage(item.imageName)" data-toggle="modal" data-target="#exampleModal"> view
+                            <td class="text-center" *ngIf="item?.isUtr == 1 && systemId == '10008' ">{{item?.walletNum}}</td>
+                            <td class="text-center" *ngIf="item?.isUtr == 0 && systemId != '10008' " ><button type="button" class="btn btn-success m-1" (click)="viewImage(item.imageName)" data-toggle="modal" data-target="#exampleModal"> view
                             </button></td>
                             <td>{{item?.remark}}</td>
                             <td>{{item?.date}}</td>
