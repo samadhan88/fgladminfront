@@ -27,6 +27,7 @@ interface listData {
   sendName: string;
   isUtr:Number;
   utrNo: string;
+  walletNum: string;
   imageName:string;
   remark: string;
   date:string;
@@ -51,6 +52,7 @@ class listDataObj implements listData {
   sendName: string;
   isUtr:Number;
   utrNo: string;
+  walletNum: string;
   imageName:string;
   remark: string;
   date:string;
@@ -137,6 +139,7 @@ export class NotifyDepComponent extends BaseComponent implements OnInit {
             cData.sendName = item.sender_name;
             cData.isUtr = item.is_utr;
             cData.utrNo = item.utr_number;
+            cData.walletNum = item.wallet_number;
             cData.imageName=item.image_name;
             cData.remark = item.remark;
             cData.date = item.created_on;            
