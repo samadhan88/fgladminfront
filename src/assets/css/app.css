@@ -2666,6 +2666,7 @@ table.dt-multi-display {
     font-size: 13px;
     font-weight: 900;
     padding: 5px 3px;
+    white-space: nowrap;
 }
 
 .ctm-datables .table tbody tr.bg-red td,
