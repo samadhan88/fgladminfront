@@ -59,7 +59,7 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10001; 
+      operatorId = 10006; 
 
   
     //  operatorId = 10001;            // fgl default-theme

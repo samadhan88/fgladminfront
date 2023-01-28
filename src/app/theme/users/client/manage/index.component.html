@@ -34,6 +34,7 @@
                         <th class="text-center">Available</th>
                         <th class="text-center">Expose</th>
                         <th class="text-center">My Wallet</th>
+                        <th *ngIf="systemId == '10006'" class="text-center">Mobile Number</th>
                         <th class="text-center">Note</th>
                         <th class="text-center" *ngIf="user?.role != 'SA'">u</th>
                         <th class="text-center" *ngIf="user?.role != 'SA'">b</th>
@@ -60,6 +61,7 @@
                         <td class="text-center"><strong>{{item.available}}</strong></td>
                         <td class="text-center"><strong>{{item.expose}}</strong></td>
                         <td class="text-center"><strong>{{item.balance}}</strong></td>
+                        <td *ngIf="systemId == '10006'" class="text-center"><strong>{{item.mobNo}}</strong></td>
                         <td class="text-center">{{item.remark}}</td>
                         <td *ngIf="user?.role != 'SA'" class="sm-buttons text-center" nowrap="nowrap">
                             <a (click)="doStatusUpdate(item.id, 1)" class="btn btn-xs text-light border-0 bg-{{item.isBlock.class1}}" title="{{item.isBlock.text}}">
