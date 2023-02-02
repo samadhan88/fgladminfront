@@ -1,6 +1,6 @@
 import {Component, OnInit, AfterViewInit, OnDestroy, Injector} from '@angular/core';
 import {ActionService, ClientService} from '../../../../_api/index';
-import {AuthIdentityService} from '../../../../_services/index';
+import {AuthIdentityService, HttpService} from '../../../../_services/index';
 import {BaseComponent} from '../../../../common/commonComponent';
 
 declare var $, swal;
@@ -13,6 +13,7 @@ interface User {
     balance: string;
     mc: string;
     expose: string;
+    mobNo: string;
     available: string;
     pName: string;
     remark: string;
@@ -38,6 +39,7 @@ class UserObj implements User {
     balance: string;
     mc: string;
     expose: string;
+    mobNo: string;
     available: string;
     pName: string;
     remark: string;
@@ -81,12 +83,16 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
     public notscrolly: boolean = true;
     public notEmptyPost: boolean = true;
     public pageNo: number = 1;
+    systemId: string;
 
     constructor(
         inj: Injector,
         private service: ClientService,
+        private http:HttpService,
         private service2: ActionService) {
         super(inj);
+        const sys = this.http.themeDefaultSetting(this.http.operatorId);
+          this.systemId=sys.operatorId;
         const auth = new AuthIdentityService();
         if (auth.isLoggedIn()) {
             this.user = auth.getIdentity();
@@ -154,6 +160,7 @@ export class ManageComponent extends BaseComponent implements OnInit, AfterViewI
                         cData.mc = item.mc;
                         cData.balance = item.balance;
                         cData.expose = item.expose;
+                        cData.mobNo=item.mobile_number;
                         cData.available = item.available;
                         cData.remark = item.remark;
                         cData.pName = item.pName;
