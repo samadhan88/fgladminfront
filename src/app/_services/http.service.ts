@@ -59,7 +59,7 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10001; 
+      operatorId = 10009; 
 
   
     //  operatorId = 10001;            // fgl default-theme
@@ -70,6 +70,7 @@ export class HttpService {
      //  operatorId = 10006;            // betking default-theme
      //  operatorId = 10007;            // winplay theme-03
      //  operatorId = 10008;            // Kricbet- theme-02
+    //  operatorId = 10009;            // sunexch365- theme-05
 
   
 
@@ -418,6 +419,26 @@ themeDefaultSetting(theme) {
                 downloadTag: 'Kricbet'
               };
               break;
+
+              case 10009:
+                return {
+                  assetsUrl: 'assets/images/',
+                  uploadsUrl: '',
+                  operatorId: '10009',
+                  system_key: 'Wbb4bTrbaA',
+                  logo: 'assets/img/new/sunexchlogo.png',
+                  logo_small: 'assets/img/new/sunexchfavi.ico',
+                  favIcon: 'assets/img/new/sunexchfavi.ico',
+                  theme_id: '1',
+                  systemname: 'Welcome Admin',
+                  isActiveSYS: -1,
+                  systemInActiveMsg: '',
+                  primaryColor: '#3d8367',
+                  themeClass: 'operator-id-1',
+                  apkdownloadLink: '/download/Fortune-Games-Live.apk',
+                  downloadTag: 'sunexch365'
+                };
+                break;
 
 
                  
