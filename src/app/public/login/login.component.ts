@@ -106,7 +106,10 @@ export class LoginComponent implements OnInit, AfterViewInit {
             };
 
             if (data.username && data.password && data.recaptcha) {
-                this.auth.doLogin(data).subscribe(
+                var encrypted= this.http.stringEncryption(data);
+                const data1= {id:encrypted};
+                this.auth.doLogin(data1).subscribe(
+
                     // tslint:disable-next-line:no-shadowed-variable
                     (data) => {
                         this.intSuccessLogin(data);
@@ -132,7 +135,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
         this.disableLogin = false;
         if (response.status !== undefined && response.status === 1) {
             if (response.data !== undefined) {
-                this.authIdentity.setUser(response.data);
+                const data1=this.http.stringDecryption(response.data);
+                this.authIdentity.setUser(data1);
                 // localStorage.setItem('currentUser', JSON.stringify(response.data));
                 window.localStorage.setItem('loadBanner', 'yes');
                 this.route.navigate(['/']);

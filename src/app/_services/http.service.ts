@@ -41,6 +41,7 @@ export class RequestOption {
 export class HttpService {
   enableEncryption: string = 'false';
   orignalHash: string = '';
+  public asList: string;
 
     private CryptoJSAesJson = {
         stringify: function (cipherParams) {
@@ -59,7 +60,7 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 10009; 
+      operatorId = 1; 
 
   
     //  operatorId = 10001;            // fgl default-theme
@@ -79,9 +80,9 @@ export class HttpService {
     // nodeUrl =  'https://royalhub.io:8443/m/';           //live - odds
 
     // Dev URL
-    // baseUrl =  environment.baseUrl;   
-    // nodeUrl = environment.nodeUrl;                        
-    // base1Url =  environment.base1Url;
+     baseUrl =  environment.baseUrl;   
+    nodeUrl = environment.nodeUrl;                        
+     base1Url =  environment.base1Url;
     // baseUrl = 'http://65.0.199.160/DevLiveLineAdmin/public/api/';
     // base1Url = 'http://65.0.199.160/DevRoyalhubClient/public/api/';
     // nodeUrl = ' http://65.0.164.97:3000/app/';
@@ -92,11 +93,11 @@ export class HttpService {
   
 
 
-    baseUrl= 'https://adminapi.ak9.live/api/';
-    base1Url='https://adminapi.ak9.live/api/';
+    //baseUrl= 'https://adminapi.ak9.live/api/';
+    //base1Url='https://adminapi.ak9.live/api/';
      //base2Url='https://api.fancybet.io/api/fancy/'; 
      //nodeUrl ='https://odds.fancybet.io:4111/app/';
-     nodeUrl ='https://odds8443.ak9.live/';
+     //nodeUrl ='https://odds8443.ak9.live/';
   // baseUrl = 'http://65.0.199.160/FancyFairAdmin/public/api/';
   // base1Url = 'http://65.0.199.160/DevRoyalhubClient/public/api/';
   // base2Url = 'http://65.0.199.160/DevRoyalhubClient/public/api/';
@@ -470,6 +471,40 @@ themeDefaultSetting(theme) {
     return this.request(this.base1Url + httpRequest.url, options);
   }
 
+  stringEncryption(data: any) {
+    var key = CryptoJS.enc.Hex.parse('0123456789abcdef0123456789abcdef');
+    var iv = CryptoJS.enc.Hex.parse('abcdef9876543210abcdef9876543210');
+    var encrypted = CryptoJS.AES.encrypt(JSON.stringify(data), key, {
+      iv: iv,
+      padding: CryptoJS.pad.ZeroPadding,
+    }).toString();
+    return encrypted;
+  }
+  stringDecryption(data: any) {
+    //console.log('Inside stringDecryption value of data is:' + data);
+    var key = CryptoJS.enc.Hex.parse('0123456789abcdef0123456789abcdef');
+    var iv = CryptoJS.enc.Hex.parse('abcdef9876543210abcdef9876543210');
+    let decrypted = CryptoJS.AES.decrypt(data, key, {
+      iv: iv,
+      padding: CryptoJS.pad.ZeroPadding,
+    }).toString(CryptoJS.enc.Utf8);
+    this.asList = this.cleanString(decrypted);
+    //console.log('Inside stringDecryption value of this.asList is:' + this.asList);
+    const obj = JSON.parse(this.asList);
+    //console.log('Inside stringDecryption value of obj is:' + JSON.stringify(obj));
+    return obj;
+  }
+  cleanString(input:any) {
+    //console.log('Inside cleanString value of input is:' + input);
+    var output = '';
+    for (var i = 0; i < input.length; i++) {
+      if (input.charCodeAt(i) <= 127 && input.charCodeAt(i) > 16) {
+        output += input.charAt(i);
+        // console.log('I:'+ i +' input[i]:'+ input[i] + ' input.charCodeAt(i):' + input.charCodeAt(i));
+      }
+    }
+    return output;
+  }
 
   initNode(httpRequest: HttpRequestModel, display: HttpRequestProcessDisplay): Observable<any> {
     this.display = display;
