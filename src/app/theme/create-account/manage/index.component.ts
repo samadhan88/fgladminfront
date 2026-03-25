@@ -160,30 +160,6 @@ export class ManageComponent implements OnInit, AfterViewInit, OnDestroy {
           console.log('Inside viewImage method after');
   }
 
-  /*getFormData() {
-    const data = this.form.value;
-      if(this.payId=='4'){
-        this.AccNo=data.AcNumber;
-      }
-      else{
-        this.AccNo=data.UPIID;
-      }
-    const data1=({
-      //payment_mode: data.orders,
-      uid:'', 
-      account_name: data.Acname,
-      payment_gateway_id:this.payId,
-      ifsc_code:data.IFSC,
-      account_number:this.AccNo,
-      systemId:'',
-      bank_name:data.Bname,
-      branch_name:data.Brname,
-      payu_url:'',
-      payu_status:''
-    });
-    return data1;
-  }*/
-
   getBankdetail(type){
     console.log('value of type is:' + JSON.stringify(type));
     this.bankSta=type;

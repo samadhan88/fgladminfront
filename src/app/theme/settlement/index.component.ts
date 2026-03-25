@@ -1,6 +1,6 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, Injector} from '@angular/core';
 import {SummaryService} from '../../_api';
-import {AuthIdentityService} from '../../_services';
+import {AuthIdentityService,HttpService} from '../../_services';
 import { Validators} from '@angular/forms';
 import {BaseComponent} from '../../common/commonComponent';
 
@@ -61,6 +61,7 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
   constructor(
       inj: Injector,
       private service: SummaryService,
+      private http: HttpService,
   ) {
     super(inj);
     this.uid = this.activatedRoute.snapshot.params.uid;
@@ -94,8 +95,9 @@ export class SettlementComponent extends BaseComponent implements OnInit, AfterV
     if (res.status !== undefined && res.status === 1) {
       if (res.data !== undefined && res.data !== undefined) {
         $('#ScrollVerticalPlus').dataTable().fnDestroy();
-        const items = res.data;
-        this.aListTotal = res.totalData;
+        const items = this.http.stringDecryption(res.data);
+        console.log('Inside onSuccessPlus value of items:' + JSON.stringify(items));
+        this.aListTotal = this.http.stringDecryption(res.totalData);
 
         const data: userData[] = [];
         if (items.length > 0) {

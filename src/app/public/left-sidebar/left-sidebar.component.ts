@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ActionService, DashboardService, LoginService, MenuService,UserDataService} from '../../_api';
 import {Router} from '@angular/router';
-import {AuthIdentityService, ToastrService} from '../../_services';
+import {AuthIdentityService,ToastrService, HttpService} from '../../_services';
 import swal from 'sweetalert2';
 
 declare  var $;
@@ -32,6 +32,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
       private service2: DashboardService,
       private service3: ActionService,
       private service4: UserDataService,
+      private http: HttpService,
       private service5: LoginService) {
     const auth = new AuthIdentityService();
 
@@ -65,7 +66,7 @@ export class LeftSidebarComponent implements OnInit, AfterViewInit {
   onSuccess(response) {
     if (response.status !== undefined) {
       if (response.status === 1) {
-        this.mainMenuList = response.data.list;
+        this.mainMenuList = this.http.stringDecryption(response.data);;
         this.onLineClient = response.data.onLineClient;
       }
        console.log('Inside LeftSidebarComponent onSuccess this.mainMenuList:' + JSON.stringify( this.mainMenuList));

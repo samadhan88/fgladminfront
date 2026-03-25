@@ -96,7 +96,7 @@
         <!--- Sidemenu -->
         <div class="mt-0 text-white option">
             <ul class="list-unstyled" *ngIf="mainMenuList">
-                <li *ngFor="let item of mainMenuList">
+                <li *ngFor="let item of mainMenuList.list">
                     <a *ngIf="item.child == '0'" class="mainmenuother activemenu" (click)="changeClass(2, item.title,item.id,1)" routerLink="{{item.url}}" id="{{item.id}}">
                         <i class="{{item.icon}}"></i>
                         <span class="text-center"> {{item.title}} </span>
@@ -232,7 +232,7 @@
                                         <p class="client">C {{searchUserData?.reference?.cCount}}</p>
                                     </a>
                                 </td>
-                                <td *ngIf="user?.role == 'ADMIN'">
+                                <td >
                                     <a (click)="doStatusUpdate(searchUserData?.uid, 1)" class="btn btn-xs text-light border-0 bg-{{searchUserData?.isBlock.class1}}" title="{{searchUserData?.isBlock.text}}">
                                         <i class="mdi {{searchUserData?.isBlock.class2}}"></i>
                                     </a>

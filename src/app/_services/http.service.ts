@@ -60,7 +60,7 @@ export class HttpService {
     }
 
     /* Operator Id */
-      operatorId = 1; 
+      operatorId = 10002; 
 
   
     //  operatorId = 10001;            // fgl default-theme
@@ -246,14 +246,18 @@ themeDefaultSetting(theme) {
     switch (theme) {
       case 1:
         return {
+          assetsUrl: 'assets/images/',
+          uploadsUrl: '',
           systemname: 'Welcome Admin',
           operatorId: '1',
+          system_key: 'skysportkMDIJiLCPC',
           //logo: 'assets/images/FancyFair.png',
           //favIcon: 'assets/images/fav-icon.ico',
           logo: 'assets/img/AK9Logo_1.png',
           //  logo: 'assets/img/akbets.png',
            logo_small: 'assets/img/akbets-icon.ico',
            favIcon: 'assets/img/akbets-icon.ico',
+           theme_id: '1',
         };
         break;
 
@@ -285,7 +289,7 @@ themeDefaultSetting(theme) {
             assetsUrl: 'assets/images/',
             uploadsUrl: '',
             operatorId: '10002',
-            system_key: 'ZFgwkKEnx5',
+            system_key: 'BLgQD4l55RFG',
             logo: 'assets/img/new/J9Exch.png',
             logo_small: 'assets/img/new/j9exch.ico',
             favIcon: 'assets/img/new/j9exch.ico',

@@ -69,6 +69,7 @@ export class CreateComponent implements OnInit, AfterViewInit {
 
   submitForm() {
     const data:any = this.getFormData();
+    console.log('Inside submitForm value of data:' + JSON.stringify(data));
     const payload = new FormData();
     for(let key in data){
       payload.append(key, JSON.stringify(data[key]))
@@ -134,7 +135,7 @@ export class CreateComponent implements OnInit, AfterViewInit {
     console.log('Inside onSuccess create-account component value of res is:' + JSON.stringify(res));
     if (res.status === 1) {
       this.form.reset();
-      this._location.back();
+      //this._location.back();
     }
   }
 

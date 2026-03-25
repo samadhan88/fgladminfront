@@ -72,7 +72,7 @@
                                 <td><b class="text-dark">{{items.pl}}</b></td>
                                 <td>
                                     <!--                <button *ngIf="items.pl != 0" class="btn btn-dark btn-xs" data-toggle="modal" data-target=".modal-s1" (click)="accType = false">Settlement</button>-->
-                                    <button *ngIf="isCanSettle && items.pl != 0" (click)="clearSettlement(items,'plus')" class="btn text-uppercase btn-blue font-weight-bold btn-xs text-light mr-1">Settlement</button>
+                                    <button *ngIf="items.pl != 0" (click)="clearSettlement(items,'plus')" class="btn text-uppercase btn-blue font-weight-bold btn-xs text-light mr-1">Settlement</button>
                                     <!-- <img src="assets/img/statement.png" title="Statement" class="dash-icon" *ngIf="isCanSettle && items.pl != 0" (click)="clearSettlement(items,'plus')">
                     <img src="assets/img/history.png" title="History" class="dash-icon" routerLink="/reports/account-statement/{{items.id}}" target="_blank"> -->
                                     <a routerLink="/reports/account-statement/{{items.id}}" class="btn text-uppercase font-weight-bold btn-xs text-light" target="_blank">History</a>

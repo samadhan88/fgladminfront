@@ -75,8 +75,8 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     this.createForm();
-    this.getDataList(this.isActiveTabs);
-    this.getCricketDataList('all');
+    //this.getDataList(this.isActiveTabs);
+    //this.getCricketDataList('all');
     /*if ( window.localStorage.getItem('loadBanner') && window.localStorage.getItem('loadBanner') === 'yes' ) {
       $('.modal-s3').modal('show');
       $('body').removeClass('modal-open');

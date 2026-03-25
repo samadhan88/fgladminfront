@@ -86,7 +86,7 @@ export class WithdrawalComponent implements OnInit, AfterViewInit, OnDestroy {
       this.userError = '';
       // tslint:disable-next-line:triple-equals
       if ( res.data.pData != undefined ) {
-        this.pBalance = this.tmpbalance = res.data.pData.balance;
+        this.pBalance = this.tmpbalance = (res.data.pData.balance).toFixed(2);
         this.parentUser = res.data.pData.username;
       }
       // tslint:disable-next-line:triple-equals
